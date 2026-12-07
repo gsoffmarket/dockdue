@@ -21,7 +21,8 @@ import {
 import { privateKeyToAccount } from "viem/accounts";
 import { aevum, IDENTITY_REGISTRY, TUSD8, tusd8Domain, type Deployment } from "../src/lib/aevum";
 import { resolutionTypes } from "../src/lib/terms";
-import { createOperator, decodeSettlement, type Operator, type RoleName, type Step } from "../src/server/operator";
+import { createOperator, type Operator, type RoleName, type Step } from "../src/server/operator";
+import { decodeSettlement } from "../src/lib/settlement";
 
 // STAGE_DIR and AEVUM_RPC_URL let a rehearsal run against a local fork of Aevum without touching the
 // committed manifest. Unset, they point at the real testnet and deployments/.

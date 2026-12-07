@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createTestClient, createWalletClient, defineChain, http, publicActions, type Address, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { createOperator, decodeSettlement, type Operator, type RoleName } from "./operator";
+import { createOperator, type Operator, type RoleName } from "./operator";
+import { decodeSettlement } from "@/lib/settlement";
 
 // Runs the operator end to end against a real EVM: anvil on the Shanghai hardfork with the contract
 // built in this commit, and the tUSD8 and identity-registry test doubles from contracts/test/Fixtures.sol.

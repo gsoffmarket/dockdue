@@ -4,7 +4,8 @@ import { aevum, core, deployment, tusd8Domain, TUSD8 } from "@/lib/aevum";
 import { controlledPolicy } from "@/lib/terms";
 import { sql } from "./db";
 import { env } from "./env";
-import { createOperator, decodeSettlement, type Operator, type Step } from "./operator";
+import { createOperator, type Operator, type Step } from "./operator";
+import { decodeSettlement } from "@/lib/settlement";
 
 /// Live runs: a visitor takes one pre-funded agreement from the pool and watches it settle.
 ///
