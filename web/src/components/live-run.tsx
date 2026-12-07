@@ -93,10 +93,10 @@ export function LiveRun() {
   const elapsed = startedAt.current ? Math.floor(((phase === "settled" && run?.finishedAt ? Date.parse(run.finishedAt) : now) - startedAt.current) / 1000) : 0;
 
   return (
-    <div className="rounded-card border border-edge p-6 md:p-10">
+    <div className="card p-6 md:p-10">
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div className="max-w-[560px]">
-          <h2 className="heading text-[36px] md:text-[47px]">{r.title}</h2>
+          <h2 className="heading text-[28px] md:text-[36px]">{r.title}</h2>
           <p className="body mt-4 text-[15px] leading-relaxed">{r.intro}</p>
         </div>
         {phase !== "idle" && <p className="muted text-[14px] tabular" aria-live="off">{r.elapsed(elapsed)}</p>}
@@ -121,11 +121,11 @@ export function LiveRun() {
             {phase !== "settled" ? (
               <div className="border-t border-edge pt-6">
                 <p className="label">{freeLeft > 0 || !run?.arrivedAt ? r.free : r.detention}</p>
-                <p className="display mt-3 text-[72px] tabular" aria-live="off">
+                <p className="display mt-3 text-[64px] tabular" aria-live="off">
                   {run?.arrivedAt ? clock(freeLeft > 0 ? freeLeft : -freeLeft) : clock(controlledPolicy.freeSeconds)}
                 </p>
                 <p className="label mt-6">{r.owed}</p>
-                <p className="mt-2 text-[28px] tabular">{amount(owed)} tUSD8</p>
+                <p className="heading mt-2 text-[28px] tabular">{amount(owed)} tUSD8</p>
               </div>
             ) : (
               run && <SettledReceipt run={run} />
@@ -183,11 +183,11 @@ function SettledReceipt({ run }: { run: RunView }) {
     [r.confirmedIn, seconds(settle?.confirmMs)],
   ];
   return (
-    <div className="card p-6">
-      <p className="display text-[44px] tabular">{r.paid(amount(run.payoutMicros ? BigInt(run.payoutMicros) : 0n))}</p>
-      <dl className="mt-6 border-t border-edge">
+    <div className="card-highlight p-6">
+      <p className="display text-[36px] tabular">{r.paid(amount(run.payoutMicros ? BigInt(run.payoutMicros) : 0n))}</p>
+      <dl className="mt-6 border-t border-sapphire">
         {rows.map(([label, value]) => (
-          <div key={label} className="flex justify-between border-b border-edge py-2.5 text-[15px]">
+          <div key={label} className="flex justify-between border-b border-sapphire py-2.5 text-[15px]">
             <dt className="text-ash">{label}</dt>
             <dd className="tabular">{value}</dd>
           </div>

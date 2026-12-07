@@ -35,10 +35,10 @@ export default async function ProofPage() {
   return (
     <div className="mx-auto max-w-[1200px] px-5 md:px-8">
       <section className="pb-16 pt-10 md:pt-16">
-        <h1 className="display text-[56px] md:text-[96px]">{p.title}</h1>
+        <h1 className="display text-[44px] md:text-[64px]">{p.title}</h1>
         <p className="body mt-6 max-w-[560px] text-[17px] leading-relaxed">{p.intro}</p>
 
-        <dl className="mt-14 grid border-t border-edge sm:grid-cols-2 lg:grid-cols-5">
+        <dl className="card mt-12 grid gap-6 p-6 sm:grid-cols-2 lg:grid-cols-5">
           <Fact label={p.facts.chain}>
             <span className="tabular">Aevum testnet · 44005</span>
           </Fact>
@@ -83,13 +83,13 @@ export default async function ProofPage() {
       </section>
 
       <section aria-labelledby="staged" className="mt-24">
-        <h2 id="staged" className="heading text-[36px] md:text-[47px]">
+        <h2 id="staged" className="heading text-[28px] md:text-[36px]">
           {p.staged}
         </h2>
         <p className="body mt-3 max-w-[560px] text-[15px]">{p.stagedIntro}</p>
-        <ul className="mt-10 border-t border-edge">
+        <ul className="card mt-10 px-6">
           {stagedRuns.map((run) => (
-            <li key={run.agreementId} className="grid gap-4 border-b border-edge py-6 md:grid-cols-12">
+            <li key={run.agreementId} className="grid gap-4 border-b border-inkline last:border-b-0 py-6 md:grid-cols-12">
               <div className="md:col-span-3">
                 <StatusMark {...scenarioMark(run.scenario)} />
                 <Link href={`/stops/${run.agreementId}`} className="link mt-2 block font-mono text-[13px]">
@@ -116,47 +116,47 @@ export default async function ProofPage() {
       </section>
 
       <section aria-labelledby="latest" className="mt-24">
-        <h2 id="latest" className="heading text-[36px] md:text-[47px]">
+        <h2 id="latest" className="heading text-[28px] md:text-[36px]">
           {copy.landing.proofTitle}
         </h2>
-        <div className="mt-10">
+        <div className="card mt-10 px-6 py-2">
           <SettlementsTable rows={[...live, ...staged.filter((row) => row.closeTx)]} />
         </div>
       </section>
 
       <section aria-labelledby="measured" className="mt-24 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <h2 id="measured" className="heading text-[36px] md:text-[47px]">
+          <h2 id="measured" className="heading text-[28px] md:text-[36px]">
             {p.measured}
           </h2>
           <p className="body mt-3 text-[15px]">{m.sample(confirmMs.length)}</p>
         </div>
-        <dl className="grid grid-cols-2 border-t border-edge lg:col-span-8">
+        <dl className="card grid grid-cols-2 gap-6 p-6 sm:grid-cols-3 lg:col-span-8">
           <Fact label={m.transactions}>
-            <span className="text-[28px] tabular">{confirmMs.length}</span>
+            <span className="heading text-[28px] tabular">{confirmMs.length}</span>
           </Fact>
           <Fact label={m.settlements}>
-            <span className="text-[28px] tabular">{settled}</span>
+            <span className="heading text-[28px] tabular">{settled}</span>
           </Fact>
           <Fact label={m.p50}>
-            <span className="text-[28px] tabular">{seconds(median(confirmMs))}</span>
+            <span className="heading text-[28px] tabular">{seconds(median(confirmMs))}</span>
           </Fact>
           <Fact label={m.max}>
-            <span className="text-[28px] tabular">{seconds(confirmMs.length ? Math.max(...confirmMs) : null)}</span>
+            <span className="heading text-[28px] tabular">{seconds(confirmMs.length ? Math.max(...confirmMs) : null)}</span>
           </Fact>
           <Fact label={m.gas}>
-            <span className="text-[28px] tabular">{settleGas.length ? median(settleGas)!.toLocaleString("en-US") : "-"}</span>
+            <span className="heading text-[28px] tabular">{settleGas.length ? median(settleGas)!.toLocaleString("en-US") : "-"}</span>
           </Fact>
         </dl>
       </section>
 
       <section aria-labelledby="observed" className="mt-24">
-        <h2 id="observed" className="heading text-[36px] md:text-[47px]">
+        <h2 id="observed" className="heading text-[28px] md:text-[36px]">
           {p.observed}
         </h2>
-        <ul className="mt-10 border-t border-edge">
+        <ul className="card mt-10 px-6">
           {p.observedRows.map((row) => (
-            <li key={row.claim} className="grid gap-2 border-b border-edge py-5 md:grid-cols-12 md:gap-6">
+            <li key={row.claim} className="grid gap-2 border-b border-inkline last:border-b-0 py-5 md:grid-cols-12 md:gap-6">
               <span className="md:col-span-3">
                 <StatusMark tone={row.observed ? "paid" : "neutral"} label={row.observed ? "Observed" : "Not observed"} />
               </span>
@@ -185,7 +185,7 @@ export default async function ProofPage() {
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="border-b border-edge py-5 pr-6">
+    <div>
       <dt className="label">{label}</dt>
       <dd className="mt-2 text-[15px]">{children}</dd>
     </div>

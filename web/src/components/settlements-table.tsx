@@ -27,7 +27,7 @@ export function SettlementsTable({ rows }: { rows: SettlementRow[] }) {
           {rows.map((row) => {
             const mark = scenarioMark(row.scenario);
             return (
-              <tr key={`${row.agreementId}-${row.scenario}`} className="border-b border-edge">
+              <tr key={`${row.agreementId}-${row.scenario}`} className="border-b border-inkline last:border-b-0">
                 <td className="py-4">
                   <Link href={`/stops/${row.agreementId}`} className="link font-mono text-[13px]">
                     {shortHex(row.agreementId)}
