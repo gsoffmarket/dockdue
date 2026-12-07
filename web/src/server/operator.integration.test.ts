@@ -113,7 +113,7 @@ async function fundedStop() {
   const terms = await op.draftControlledTerms(op.addressOf("carrier"), op.addressOf("carrier"));
   const { id } = await op.fund(terms, await op.signAcceptance("carrier", terms));
   await op.send("payer", "addGrantScope", [grantId, [id]]);
-  await elapse(121); // the arrival window opens two minutes after funding
+  await elapse(31); // the arrival window opens 30 seconds after funding
   return { id, terms };
 }
 

@@ -102,7 +102,7 @@ export function createOperator(config: OperatorConfig) {
   /// draftControlledTerms builds live-run terms the demo payer offers to a carrier.
   async function draftControlledTerms(carrier: Address, beneficiary: Address): Promise<Terms> {
     const now = await chainTime();
-    const arrivalOpenAt = now + 120n;
+    const arrivalOpenAt = now + 30n;
     const arrivalCloseAt = now + 20n * 86_400n;
     return {
       payer: addressOf("payer"),
