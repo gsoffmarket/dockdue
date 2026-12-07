@@ -89,7 +89,7 @@ export default async function ProofPage() {
         <p className="body mt-3 max-w-[560px] text-[15px]">{p.stagedIntro}</p>
         <ul className="card mt-10 px-6">
           {stagedRuns.map((run) => (
-            <li key={run.agreementId} className="grid gap-4 border-b border-inkline last:border-b-0 py-6 md:grid-cols-12">
+            <li key={run.agreementId} className="grid gap-4 border-b border-seam last:border-b-0 py-6 md:grid-cols-12">
               <div className="md:col-span-3">
                 <StatusMark {...scenarioMark(run.scenario)} />
                 <Link href={`/stops/${run.agreementId}`} className="link mt-2 block font-mono text-[13px]">
@@ -156,7 +156,7 @@ export default async function ProofPage() {
         </h2>
         <ul className="card mt-10 px-6">
           {p.observedRows.map((row) => (
-            <li key={row.claim} className="grid gap-2 border-b border-inkline last:border-b-0 py-5 md:grid-cols-12 md:gap-6">
+            <li key={row.claim} className="grid gap-2 border-b border-seam last:border-b-0 py-5 md:grid-cols-12 md:gap-6">
               <span className="md:col-span-3">
                 <StatusMark tone={row.observed ? "paid" : "neutral"} label={row.observed ? "Observed" : "Not observed"} />
               </span>

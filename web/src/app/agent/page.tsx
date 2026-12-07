@@ -70,7 +70,7 @@ export default async function AgentPage() {
         </h2>
         <ol className="card mt-10 px-6">
           {a.limits.map(([name, rule]) => (
-            <li key={name} className="grid gap-2 border-b border-inkline last:border-b-0 py-5 md:grid-cols-12 md:gap-6">
+            <li key={name} className="grid gap-2 border-b border-seam last:border-b-0 py-5 md:grid-cols-12 md:gap-6">
               <span className="text-[17px] md:col-span-3">{name}</span>
               <span className="body text-[15px] leading-relaxed md:col-span-9">{rule}</span>
             </li>
@@ -91,7 +91,7 @@ function Rows({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
     <dl className="card mt-8 px-6">
       {rows.map(([label, value]) => (
-        <div key={label} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-inkline last:border-b-0 py-3.5 text-[15px]">
+        <div key={label} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-seam last:border-b-0 py-3.5 text-[15px]">
           <dt className="muted">{label}</dt>
           <dd className="tabular">{value}</dd>
         </div>
