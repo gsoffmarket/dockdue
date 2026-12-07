@@ -1,37 +1,35 @@
 @import "tailwindcss";
 
-/* DockDue on the Aurora system: a midnight canvas, navy panels with heavy black shadows, a geometric sans
-   for display sizes, pills for every control, and two soft aurora glows reserved for section backgrounds.
-   Departures from the source system, each deliberate:
-   - Links use frosted lilac, not signal blue: #2862d7 on the abyss canvas is under 4.5:1, so it fails
-     WCAG AA for body-size text.
-   - Status colours: the source has none, but money states must be told apart. Three muted hues are
-     added, always paired with a word and a shape, never used as fills or for decoration.
-   - Surfaces are liquid glass rather than opaque navy. See the note above .card. */
+/* DockDue in black: a near-black canvas, solid surfaces a step lighter, white hairlines, tight display type
+   in Inter, white pill buttons, and one faint light from above the hero. Decisions, each deliberate:
+   - Not pure #000: white type on true black blooms on OLED screens, so the canvas is #09090b.
+   - Surfaces are solid. Blur needs colour behind it to read; on flat black it costs layers and shows
+     nothing, so only the floating nav, which passes over content, blurs.
+   - One accent, lilac, and it marks money moving. Status colours are muted and always paired with a word
+     and a shape, never used as fills or for decoration.
+   - Links use lilac lines, not signal blue, which is under 4.5:1 on the canvas for body text. */
 
 @theme {
-  --color-void: #0b0c0e;
-  --color-abyss: #0e111b;
-  --color-deep: #0d172b;
-  --color-cobalt: #12244f;
+  --color-void: #050506;
+  --color-canvas: #09090b;
+  --color-surface: #111113;
+  --color-raised: #18181b;
 
   --color-quartz: #ffffff;
-  --color-mist: #c7c9d1;
-  --color-ash: #abaebb;
-  --color-steel: #8798c1;
-  --color-pewter: #777a88;
-  --color-slate: #3c3f44;
+  --color-mist: #c4c4cb;
+  --color-ash: #9a9aa3;
+  --color-steel: #a8a8b3;
+  --color-pewter: #6b6b73;
+  --color-slate: #3a3a40;
 
   --color-lilac: #85a6e9;
 
-  --color-edge: #172540;
-  --color-inkline: #151e32;
-  --color-sapphire: #24375a;
-  --color-seam: rgb(255 255 255 / 0.07);
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-seam: rgb(255 255 255 / 0.06);
 
   /* The one light band, for the figure the page is built around. */
-  --color-paper: #eef1f8;
-  --color-ink: #0e111b;
+  --color-paper: #f4f4f5;
+  --color-ink: #09090b;
 
   /* Money moving is the one thing the accent marks. */
   --color-money: var(--color-lilac);
@@ -40,14 +38,15 @@
   --color-waiting: #f1c879;
   --color-held: #f4978e;
 
-  --font-display: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
   --radius-card: 20px;
 
-  --shadow-card: 0 4px 30px 0 rgb(0 0 0 / 0.5);
-  --shadow-float: 0 20px 35px 0 rgb(0 0 0 / 0.34), 0 4px 13px 0 rgb(0 0 0 / 0.25);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  --shadow-float: 0 24px 48px -16px rgb(0 0 0 / 0.7), 0 4px 12px rgb(0 0 0 / 0.35);
 
   --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
@@ -55,27 +54,13 @@
 }
 
 html {
-  background: var(--color-abyss);
+  background: var(--color-canvas);
   color: var(--color-quartz);
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
-  /* Clears the sticky 64px header when jumping to an anchor. */
-  scroll-padding-top: 88px;
+  /* Clears the floating 56px nav and its 12px offset when jumping to an anchor. */
+  scroll-padding-top: 96px;
   color-scheme: dark;
-}
-
-/* The light the glass bends. A fixed field of three dim blooms sits behind the whole page, so every pane
-   picks up a different colour as it scrolls past. Without it the glass would blur a flat canvas and read
-   as plain grey. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 50% at 12% 0%, rgb(98 95 255 / 0.2), transparent 70%),
-    radial-gradient(55% 45% at 28% 92%, rgb(40 98 215 / 0.14), transparent 70%);
 }
 
 body {
@@ -96,17 +81,25 @@ body {
 }
 
 @layer components {
+  /* Display sizes are set tight, the way large Inter is meant to be read; body text keeps its own spacing. */
   .display {
     font-family: var(--font-display);
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.045em;
   }
   .heading {
     font-family: var(--font-display);
-    font-weight: 500;
-    line-height: 1.13;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+  /* White fading to grey down the line, for the two or three headlines a page leads with. */
+  .sheen {
+    background: linear-gradient(180deg, #ffffff 35%, rgb(255 255 255 / 0.62));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   .body {
     color: var(--color-mist);
@@ -131,15 +124,22 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 4px 12px;
+    padding: 5px 12px;
     border-radius: 9999px;
-    background: rgb(18 36 79 / 0.7);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 0 0 1px rgb(133 166 233 / 0.18);
-    color: var(--color-lilac);
-    font-size: 12px;
+    background: rgb(255 255 255 / 0.04);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    color: var(--color-mist);
+    font-size: 13px;
     font-weight: 500;
     line-height: 18px;
-    letter-spacing: 0;
+  }
+  .badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--color-lilac);
+    box-shadow: 0 0 10px var(--color-lilac);
   }
 
   .btn {
@@ -173,24 +173,22 @@ body {
   }
   .btn-solid {
     background: var(--color-quartz);
-    color: #050606;
+    color: var(--color-void);
     border: 1px solid var(--color-quartz);
   }
-  /* The white button keeps its colour on hover, since greying reads as disabled; it lifts on a lilac glow. */
+  /* The white button keeps its colour on hover, since greying reads as disabled; it lifts on a soft light. */
   .btn-solid:hover {
-    box-shadow: 0 8px 22px -6px rgb(133 166 233 / 0.55);
+    box-shadow: 0 10px 28px -8px rgb(255 255 255 / 0.4);
   }
   .btn-ghost {
-    background: rgb(255 255 255 / 0.04);
-    -webkit-backdrop-filter: blur(12px) saturate(160%);
-    backdrop-filter: blur(12px) saturate(160%);
-    border: 1px solid rgb(255 255 255 / 0.22);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+    background: var(--color-raised);
+    border: 1px solid var(--color-line);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
     color: var(--color-quartz);
   }
   .btn-ghost:hover {
-    background: rgb(255 255 255 / 0.09);
-    border-color: rgb(255 255 255 / 0.4);
+    background: #202024;
+    border-color: rgb(255 255 255 / 0.2);
   }
   .btn:disabled {
     opacity: 0.45;
@@ -238,44 +236,35 @@ body {
     transform-origin: left;
   }
 
-  /* Liquid glass. Smoked navy rather than frosted white, so text keeps its contrast and the page stays
-     midnight. Each pane blurs and saturates whatever passes behind it, carries a sheen across its top
-     half, and catches light on its rim from the top left, where the aurora sits, with a faint lilac
-     bounce along the opposite edge. Three thicknesses: .glass-bar for the nav, .card and .glass for
-     panes and controls, and .card-highlight, a heavier and more tinted lens for the one figure a view
-     exists to show. Only .glass and .card-highlight blur what is behind them: a plain card sits over the
-     page's already soft blooms, where a blur changes nothing visible but costs a compositing layer each,
-     enough to make scrolling paint late on phones. Opaque fallbacks are at the end of this file. */
+  /* Surfaces. .card is a solid panel one step off the canvas with a hairline edge and a faint top light.
+     .card-highlight is the one figure a view exists to show: a step lighter, with a rim that catches light
+     at the top and fades down the sides. .glass is a control surface (the outcome tabs), whose light follows
+     the pointer. */
   .glass,
   .card,
   .card-highlight {
-    --glass-tint: rgb(13 23 43 / 0.58);
-    --glass-rim: rgb(255 255 255 / 0.3);
     --mx: -999px;
     --my: -999px;
     position: relative;
-    background: linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 45%), var(--glass-tint);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), var(--shadow-card);
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--color-seam), inset 0 1px 0 rgb(255 255 255 / 0.05), var(--shadow-card);
   }
-  .card {
-    --glass-tint: rgb(13 23 43 / 0.74);
-  }
-  .glass,
-  .card-highlight {
-    -webkit-backdrop-filter: blur(22px) saturate(170%);
-    backdrop-filter: blur(22px) saturate(170%);
+  .glass {
+    background: rgb(255 255 255 / 0.04);
+    box-shadow: inset 0 0 0 1px var(--color-line);
   }
   .card,
   .card-highlight {
     border-radius: var(--radius-card);
   }
   .card-highlight {
-    --glass-tint: rgb(18 36 79 / 0.66);
-    --glass-rim: rgb(255 255 255 / 0.42);
+    background:
+      radial-gradient(80% 60% at 50% 0%, rgb(255 255 255 / 0.06), transparent 70%),
+      linear-gradient(180deg, var(--color-raised), var(--color-surface));
+    box-shadow: var(--shadow-float);
   }
   /* The rim is a 1px gradient ring cut out with a mask, because a border cannot fade along its length. */
   .glass::before,
-  .card::before,
   .card-highlight::before {
     content: "";
     position: absolute;
@@ -283,30 +272,21 @@ body {
     padding: 1px;
     border-radius: inherit;
     background:
-      radial-gradient(180px circle at var(--mx) var(--my), rgb(255 255 255 / 0.6), transparent 70%),
-      linear-gradient(140deg, var(--glass-rim), rgb(255 255 255 / 0.05) 28%, transparent 55%, rgb(133 166 233 / 0.22));
+      radial-gradient(160px circle at var(--mx) var(--my), rgb(255 255 255 / 0.5), transparent 70%),
+      linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.06) 40%, rgb(255 255 255 / 0.04));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
   }
-
-  /* The lens alone carries a resting specular highlight, a soft oval of light near its top left edge. */
-  .card-highlight {
-    background:
-      radial-gradient(70% 55% at 18% 0%, rgb(255 255 255 / 0.1), transparent 70%),
-      linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 45%),
-      var(--glass-tint);
-  }
-  /* Light follows the pointer across glass controls only: a soft pool on the control, and a brighter spot
-     where it meets the rim (the first layer of ::before). On a static card it would suggest a click that
+  /* Light follows the pointer across glass controls only; on a static card it would suggest a click that
      does nothing. glass-light.tsx writes --mx and --my. */
   .glass::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(260px circle at var(--mx) var(--my), rgb(133 166 233 / 0.14), transparent 70%);
+    background: radial-gradient(200px circle at var(--mx) var(--my), rgb(255 255 255 / 0.08), transparent 70%);
     opacity: 0;
     transition: opacity 300ms var(--ease-settle);
     pointer-events: none;
@@ -315,68 +295,45 @@ body {
     opacity: 1;
   }
 
+  /* The nav floats as a pill over the page, so it is the one surface that blurs what passes beneath it. */
   .glass-bar {
-    background: linear-gradient(180deg, rgb(11 12 14 / 0.74), rgb(11 12 14 / 0.52));
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    backdrop-filter: blur(20px) saturate(180%);
-    box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.06);
+    background: rgb(17 17 19 / 0.72);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: inset 0 0 0 1px var(--color-line), 0 12px 32px -12px rgb(0 0 0 / 0.8);
   }
 
-  /* The aurora sits behind a section, never inside a card: a violet bloom above and a blue one below. */
-  .aurora {
+  /* A faint light from above a section, over a dot grid that fades out from the centre, so the black has
+     depth without colour. */
+  .spotlight {
     position: relative;
     isolation: isolate;
   }
-  /* The glow lives on a pseudo-element so it can fade out at the section's lower edge. Painted on the box
-     itself, the lower bloom centred below the section was cut off in a hard horizontal line. */
-  .aurora::before {
+  .spotlight::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(79.43% 95.88% at 38.94% -53.46%, rgb(98 95 255 / 0.38) 0, transparent),
-      radial-gradient(27.99% 22.08% at 72.13% 103.46%, rgb(40 98 215 / 0.3) 0, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
-    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+      radial-gradient(50% 55% at 50% -5%, rgb(133 166 233 / 0.16), transparent 70%),
+      radial-gradient(circle at center, rgb(255 255 255 / 0.07) 1px, transparent 1.5px) 0 0 / 24px 24px;
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 20%, #000, transparent);
+    mask-image: radial-gradient(70% 60% at 50% 20%, #000, transparent);
   }
 }
 
-/* Glass falls back to the solid source surfaces when the visitor asks for less transparency or the browser
-   cannot blur a backdrop, since unblurred translucency would put text over moving content. */
+/* The nav falls back to solid when the visitor asks for less transparency or the browser cannot blur. */
 @media (prefers-reduced-transparency: reduce) {
-  .glass,
-  .card,
-  .badge,
-  .btn-ghost {
-    background: var(--color-deep);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  .card-highlight {
-    background: var(--color-cobalt);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
   .glass-bar {
-    background: var(--color-void);
+    background: var(--color-surface);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass,
-  .card,
-  .badge,
-  .btn-ghost {
-    background: var(--color-deep);
-  }
-  .card-highlight {
-    background: var(--color-cobalt);
-  }
   .glass-bar {
-    background: var(--color-void);
+    background: var(--color-surface);
   }
 }
 
@@ -415,12 +372,12 @@ body {
 }
 @keyframes glow {
   40% {
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 0 0 1px rgb(133 166 233 / 0.6), 0 0 18px rgb(98 95 255 / 0.55);
+    box-shadow: 0 0 0 4px rgb(133 166 233 / 0.25), 0 0 18px rgb(133 166 233 / 0.6);
     color: var(--color-quartz);
   }
 }
 @layer components {
-  /* The mask leaves room below the line for the dotted underline on the emphasis. */
+  /* The mask leaves room below the line for descenders. */
   .enter-line {
     display: block;
     overflow: clip;
@@ -439,6 +396,21 @@ body {
   .enter-settle {
     animation: settle-in 900ms var(--ease-enter) both;
     animation-delay: var(--d, 0ms);
+  }
+  /* scroll-reveal.tsx marks a block waiting while it is below the fold, then shown once it enters. */
+  .reveal[data-waiting] {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(10px);
+  }
+  .reveal[data-waiting][data-shown] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition:
+      opacity 700ms var(--ease-enter),
+      transform 900ms var(--ease-enter),
+      filter 700ms var(--ease-enter);
   }
   .dissolve {
     animation: dissolve-in 200ms var(--ease-settle) both;

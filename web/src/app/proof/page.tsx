@@ -82,7 +82,7 @@ export default async function ProofPage() {
         <LiveRun />
       </section>
 
-      <section aria-labelledby="staged" className="mt-24">
+      <section aria-labelledby="staged" className="reveal mt-24">
         <h2 id="staged" className="heading text-[28px] md:text-[36px]">
           {p.staged}
         </h2>
@@ -116,7 +116,7 @@ export default async function ProofPage() {
         </ul>
       </section>
 
-      <section aria-labelledby="latest" className="mt-24">
+      <section aria-labelledby="latest" className="reveal mt-24">
         <h2 id="latest" className="heading text-[28px] md:text-[36px]">
           {copy.landing.proofTitle}
         </h2>
@@ -125,7 +125,7 @@ export default async function ProofPage() {
         </div>
       </section>
 
-      <section aria-labelledby="measured" className="mt-24 grid gap-12 lg:grid-cols-12">
+      <section aria-labelledby="measured" className="reveal mt-24 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <h2 id="measured" className="heading text-[28px] md:text-[36px]">
             {p.measured}
@@ -151,7 +151,7 @@ export default async function ProofPage() {
         </dl>
       </section>
 
-      <section aria-labelledby="observed" className="mt-24">
+      <section aria-labelledby="observed" className="reveal mt-24">
         <h2 id="observed" className="heading text-[28px] md:text-[36px]">
           {p.observed}
         </h2>
@@ -166,7 +166,7 @@ export default async function ProofPage() {
             </li>
           ))}
         </ul>
-        <div className="mt-10 max-w-[720px] border-l border-sapphire pl-6">
+        <div className="mt-10 max-w-[720px] border-l border-line pl-6">
           <p className="text-[15px]">{p.keysLabel}</p>
           <p className="body mt-2 text-[15px] leading-relaxed">{p.keysNote}</p>
           {deployment.roles && (

@@ -29,7 +29,7 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="mt-20 border-t border-edge bg-void">
+    <footer className="mt-20 border-t border-line bg-void">
       <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-x-6 gap-y-10 px-5 py-14 md:px-8 lg:grid-cols-[2fr_1fr_1fr]">
         <div className="col-span-2 max-w-sm lg:col-span-1">
           <p>
@@ -60,7 +60,7 @@ export function SiteFooter() {
           </div>
         ))}
       </div>
-      <div className="border-t border-inkline">
+      <div className="border-t border-line">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-3 px-5 py-6 text-[14px] md:flex-row md:items-center md:justify-between md:px-8">
           <p className="muted">
             {f.scope} {copy.brand.testnet}
