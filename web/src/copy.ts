@@ -124,8 +124,9 @@ export const copy = {
       toCarrier: "to carrier",
       toBroker: "back to broker",
     },
-    problemFigure: "Fewer than half.",
-    problemBody: "Fleets are paid for fewer than half of the detention invoices they send.",
+    problemLabel: "Detention invoices that get paid",
+    problemFigure: "Fewer than half",
+    problemBody: "Carriers wait at the dock, bill for the time, and most of those invoices are never paid.",
     problemSource: "ATRI, 2024",
     howTitle: "How a stop settles",
     steps: [
