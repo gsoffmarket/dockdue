@@ -39,8 +39,6 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  --radius-code: 2px;
-  --radius-input: 8px;
   --radius-card: 12px;
 
   --shadow-card: 0 4px 30px 0 rgb(0 0 0 / 0.5);
