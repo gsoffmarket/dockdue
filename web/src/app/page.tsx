@@ -96,7 +96,7 @@ export default async function Landing() {
         </StepFlow>
       </section>
 
-      <section aria-labelledby="dev-title" className="mx-auto max-w-[1200px] px-5 py-20 md:px-8">
+      <section aria-labelledby="dev-title" className="mx-auto max-w-[1200px] overflow-x-clip px-5 py-20 md:px-8">
         <p className="label">{l.devLabel}</p>
         <h2 id="dev-title" className="heading mt-3 text-[36px] md:text-[48px]">
           {l.devTitle}
