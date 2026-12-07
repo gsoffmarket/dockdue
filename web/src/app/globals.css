@@ -384,6 +384,57 @@ body {
   }
 }
 
+/* The hero arrives once and then stands: its headline lines rise out of masks 80ms apart, the copy and
+   buttons follow, and the panels settle from slightly below. Transform and opacity only. */
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes lift-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes settle-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+}
+@keyframes dissolve-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+@layer components {
+  /* The mask leaves room below the line for the dotted underline on the emphasis. */
+  .enter-line {
+    display: block;
+    overflow: clip;
+    padding-bottom: 0.25em;
+    margin-bottom: -0.25em;
+  }
+  .enter-line > span {
+    display: inline-block;
+    animation: rise 700ms var(--ease-enter) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .enter {
+    animation: lift-in 520ms var(--ease-enter) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .enter-settle {
+    animation: settle-in 900ms var(--ease-enter) both;
+    animation-delay: var(--d, 0ms);
+  }
+  .dissolve {
+    animation: dissolve-in 200ms var(--ease-settle) both;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

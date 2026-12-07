@@ -18,7 +18,7 @@ export default async function Landing() {
       <div className="aurora overflow-x-clip">
         <section className="mx-auto grid max-w-[1200px] items-center gap-14 px-5 pb-24 pt-12 md:px-8 md:pt-20 lg:grid-cols-2 lg:gap-12">
           <div>
-            <ul className="flex flex-wrap gap-2">
+            <ul className="enter flex flex-wrap gap-2">
               {l.badges.map((badge) => (
                 <li key={badge} className="badge">
                   {badge}
@@ -26,11 +26,19 @@ export default async function Landing() {
               ))}
             </ul>
             <h1 className="display mt-6 text-[44px] sm:text-[56px] lg:text-[64px]">
-              <span className="sm:block">{l.titleLead}</span>{" "}
-              <span className="underline decoration-lilac decoration-dotted decoration-2 underline-offset-[10px]">{l.titleEmphasis}</span>
+              <span className="enter-line">
+                <span style={delay(80)}>{l.titleLead}</span>
+              </span>{" "}
+              <span className="enter-line">
+                <span style={delay(160)} className="underline decoration-lilac decoration-dotted decoration-2 underline-offset-[10px]">
+                  {l.titleEmphasis}
+                </span>
+              </span>
             </h1>
-            <p className="body mt-6 max-w-[500px] text-[17px] leading-relaxed">{l.body}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <p className="body enter mt-6 max-w-[500px] text-[17px] leading-relaxed" style={delay(420)}>
+              {l.body}
+            </p>
+            <div className="enter mt-8 flex flex-wrap gap-3" style={delay(480)}>
               <Link href="/proof#live" className="btn btn-solid">
                 {l.primary}
               </Link>
@@ -38,7 +46,9 @@ export default async function Landing() {
                 {l.secondary}
               </Link>
             </div>
-            <p className="muted mt-6 text-[13px]">{copy.brand.testnet}</p>
+            <p className="muted enter mt-6 text-[13px]" style={delay(540)}>
+              {copy.brand.testnet}
+            </p>
           </div>
           <HeroScenes />
         </section>
@@ -119,6 +129,11 @@ export default async function Landing() {
       </div>
     </>
   );
+}
+
+/// delay staggers one part of the hero's entrance through the --d custom property the CSS reads.
+function delay(ms: number) {
+  return { "--d": `${ms}ms` } as React.CSSProperties;
 }
 
 function AgentList({ title, lines, marker }: { title: string; lines: readonly string[]; marker: string }) {
