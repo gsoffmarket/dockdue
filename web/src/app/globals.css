@@ -189,9 +189,22 @@ body {
 
   /* The aurora sits behind a section, never inside a card: a purple bloom above and a pink one below. */
   .aurora {
+    position: relative;
+    isolation: isolate;
+  }
+  /* The glow lives on a pseudo-element so it can fade out at the section's lower edge. Painted on the box
+     itself, the pink bloom centred below the section was cut off in a hard horizontal line. */
+  .aurora::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background:
       radial-gradient(79.43% 95.88% at 38.94% -53.46%, rgb(98 95 255 / 0.38) 0, transparent),
       radial-gradient(27.99% 22.08% at 72.13% 103.46%, rgb(255 125 218 / 0.33) 0, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
   }
 }
 
