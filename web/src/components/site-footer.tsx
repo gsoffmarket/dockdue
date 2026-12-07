@@ -2,7 +2,7 @@ import Link from "next/link";
 import { copy } from "@/copy";
 import { deployment, explorer } from "@/lib/aevum";
 import { GITHUB_URL } from "@/lib/links";
-import { LogoMark } from "./logo";
+import { Logo } from "./logo";
 
 const f = copy.footer;
 
@@ -32,9 +32,8 @@ export function SiteFooter() {
     <footer className="mt-20 border-t border-edge bg-void">
       <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-x-6 gap-y-10 px-5 py-14 md:px-8 lg:grid-cols-[2fr_1fr_1fr]">
         <div className="col-span-2 max-w-sm lg:col-span-1">
-          <p className="heading flex items-center gap-3 text-[28px]">
-            <LogoMark size={32} />
-            {copy.brand.name}
+          <p>
+            <Logo fontSize={28} />
           </p>
           <p className="body mt-4 text-[15px] leading-relaxed">{copy.brand.description}</p>
         </div>

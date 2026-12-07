@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { copy } from "@/copy";
 import { GITHUB_URL } from "@/lib/links";
-import { LogoMark } from "./logo";
+import { Logo } from "./logo";
 
 const links = [
   { href: "/#how", label: copy.nav.how },
@@ -35,9 +35,8 @@ export function SiteHeader() {
   return (
     <header className="glass-bar sticky top-0 z-30">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:px-8">
-        <Link href="/" className="heading flex items-center gap-2.5 text-[22px] leading-none" aria-label={`${copy.brand.name} home`}>
-          <LogoMark />
-          {copy.brand.name}
+        <Link href="/" className="flex min-h-11 items-center" aria-label={`${copy.brand.name} home`}>
+          <Logo fontSize={22} />
         </Link>
         <nav aria-label={copy.nav.primary} className="hidden items-center gap-7 md:flex">
           {links.map((link) => (
