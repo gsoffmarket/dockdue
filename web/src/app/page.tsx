@@ -63,14 +63,15 @@ export default async function Landing() {
         </section>
       </div>
 
-      <section aria-labelledby="problem" className="bg-paper text-ink">
-        <div className="reveal mx-auto max-w-[1200px] px-5 py-24 md:px-8 md:py-32">
-          <h2 id="problem" className="display text-[72px] leading-[0.95] sm:text-[104px] lg:text-[136px]">
+      <section aria-labelledby="problem" className="spotlight spotlight-centre overflow-x-clip">
+        <div className="reveal mx-auto flex max-w-[1200px] flex-col items-center px-5 py-28 text-center md:px-8 md:py-40">
+          <p className="label">{l.problemLabel}</p>
+          <h2 id="problem" className="display sheen mt-6 pb-2 text-[64px] sm:text-[96px] lg:text-[128px]">
             {l.problemFigure}
           </h2>
-          <p className="mt-8 max-w-[640px] text-[20px] leading-snug text-ink/80 md:text-[24px]">
+          <p className="body mt-6 max-w-[560px] text-[18px] leading-relaxed md:text-[20px]">
             {l.problemBody}{" "}
-            <a href={ATRI_URL} target="_blank" rel="noreferrer" className="text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink">
+            <a href={ATRI_URL} target="_blank" rel="noreferrer" className="link text-quartz">
               {l.problemSource}
               <span className="sr-only"> {copy.footer.external}</span>
             </a>

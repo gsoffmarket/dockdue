@@ -27,10 +27,6 @@
   --color-line: rgb(255 255 255 / 0.1);
   --color-seam: rgb(255 255 255 / 0.06);
 
-  /* The one light band, for the figure the page is built around. */
-  --color-paper: #f4f4f5;
-  --color-ink: #09090b;
-
   /* Money moving is the one thing the accent marks. */
   --color-money: var(--color-lilac);
 
@@ -320,6 +316,15 @@ body {
       radial-gradient(circle at center, rgb(255 255 255 / 0.07) 1px, transparent 1.5px) 0 0 / 24px 24px;
     -webkit-mask-image: radial-gradient(70% 60% at 50% 20%, #000, transparent);
     mask-image: radial-gradient(70% 60% at 50% 20%, #000, transparent);
+  }
+  /* Mid-page the light sits behind the centre and fades out before any edge, since a section boundary
+     would otherwise cut it in a straight line. */
+  .spotlight-centre::before {
+    background:
+      radial-gradient(45% 45% at 50% 50%, rgb(133 166 233 / 0.12), transparent 70%),
+      radial-gradient(circle at center, rgb(255 255 255 / 0.07) 1px, transparent 1.5px) 0 0 / 24px 24px;
+    -webkit-mask-image: radial-gradient(50% 50% at 50% 50%, #000, transparent);
+    mask-image: radial-gradient(50% 50% at 50% 50%, #000, transparent);
   }
 }
 
