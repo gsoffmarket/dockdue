@@ -12,14 +12,13 @@ import {
   erc20Abi,
   http,
   keccak256,
-  parseAbi,
   parseEther,
   toHex,
   type Address,
   type Hex,
 } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
-import { aevum, IDENTITY_REGISTRY, TUSD8, tusd8Domain, type Deployment } from "../src/lib/aevum";
+import { aevum, IDENTITY_REGISTRY, identityRegistryAbi as registryAbi, TUSD8, tusd8Domain, type Deployment } from "../src/lib/aevum";
 import { resolutionTypes } from "../src/lib/terms";
 import { createOperator, type Operator, type RoleName, type Step } from "../src/server/operator";
 import { decodeSettlement } from "../src/lib/settlement";
@@ -31,13 +30,6 @@ const MANIFEST = new URL("aevum.json", STAGE_DIR);
 const RUNS = new URL("aevum-runs.json", STAGE_DIR);
 const RPC_URL = process.env.AEVUM_RPC_URL ?? aevum.rpcUrls.default.http[0];
 const ROLES: RoleName[] = ["payer", "carrier", "driver", "facility", "agent", "relayer", "resolver"];
-const registryAbi = parseAbi([
-  "function register(string tokenURI) returns (uint256)",
-  "function ownerOf(uint256) view returns (address)",
-  "function getAgentWallet(uint256) view returns (address)",
-  "function tokenURI(uint256) view returns (string)",
-  "event Transfer(address indexed from, address indexed to, uint256 indexed tokenId)",
-]);
 
 function key(name: string): Hex {
   const value = process.env[`${name}_PRIVATE_KEY`];
