@@ -36,7 +36,7 @@ export const copy = {
     external: "(opens in a new tab)",
   },
   landing: {
-    badges: ["Aevum testnet · 44005", "Settles in tUSD8"],
+    badges: ["For freight brokers and carriers"],
     titleLead: "Detention pay,",
     titleEmphasis: "settled at the dock.",
     body: "The broker reserves the money before the truck arrives. When the dock confirms the times, the carrier is paid and the rest goes back.",
@@ -261,6 +261,7 @@ export const copy = {
     networkError: "The network did not answer. Your funds are unchanged. Try again.",
     retry: "Try again",
     notReady: "Live runs open once the settlement contract is deployed on Aevum.",
+    preview: ["Take a stop the broker has funded", "Driver and dock sign the arrival", "Ten seconds of detention run", "The agent pays the carrier"],
   },
   notFound: {
     title: "Nothing at this address.",

@@ -103,16 +103,26 @@ export function LiveRun() {
       </div>
 
       {phase === "idle" && (
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <button type="button" onClick={start} disabled={!deployment.core} aria-describedby={deployment.core ? undefined : "run-not-ready"} className="btn btn-solid">
-            {r.start}
-          </button>
-          {!deployment.core && (
-            <p id="run-not-ready" className="muted text-[14px]">
-              {r.notReady}
-            </p>
-          )}
-        </div>
+        <>
+          <ol className="mt-8 grid gap-4 text-[15px] sm:grid-cols-2 lg:grid-cols-4">
+            {r.preview.map((label, i) => (
+              <li key={label} className="border-t border-edge pt-4">
+                <span className="block text-[13px] text-ash tabular">{String(i + 1).padStart(2, "0")}</span>
+                <span className="mt-1 block">{label}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <button type="button" onClick={start} disabled={!deployment.core} aria-describedby={deployment.core ? undefined : "run-not-ready"} className="btn btn-solid">
+              {r.start}
+            </button>
+            {!deployment.core && (
+              <p id="run-not-ready" className="muted text-[14px]">
+                {r.notReady}
+              </p>
+            )}
+          </div>
+        </>
       )}
 
       {phase !== "idle" && (
