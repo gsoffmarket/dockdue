@@ -409,6 +409,20 @@ body {
     filter: blur(6px);
   }
 }
+@keyframes travel {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(400%);
+  }
+}
+@keyframes glow {
+  40% {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 0 0 1px rgb(133 166 233 / 0.6), 0 0 18px rgb(98 95 255 / 0.55);
+    color: var(--color-quartz);
+  }
+}
 @layer components {
   /* The mask leaves room below the line for the dotted underline on the emphasis. */
   .enter-line {
@@ -432,6 +446,18 @@ body {
   }
   .dissolve {
     animation: dissolve-in 200ms var(--ease-settle) both;
+  }
+  /* The step flow: a pulse runs along the line behind the glass and each step lights as it passes. It runs
+     once per visit of the pointer or keyboard focus, so nothing loops on its own. If the 2.4 s travel
+     changes, update STEP_GLOW_* in app/page.tsx. */
+  .flow:hover .flow-pulse,
+  .flow:focus-within .flow-pulse {
+    animation: travel 2.4s var(--ease-travel);
+  }
+  .flow:hover .flow-step,
+  .flow:focus-within .flow-step {
+    animation: glow 700ms var(--ease-settle);
+    animation-delay: var(--d);
   }
 }
 

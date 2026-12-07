@@ -9,6 +9,11 @@ export const revalidate = 30;
 
 const l = copy.landing;
 
+// The step pulse eases in and out over 2.4 s, so it reaches the four badges at uneven times; these offsets
+// light each badge as the pulse passes it on the four-column layout. Change them with the travel duration.
+const STEP_GLOW_FIRST_MS = 440;
+const STEP_GLOW_GAP_MS = 260;
+
 export default async function Landing() {
   const live = await liveSettlements(5);
   const latest = [...live, ...stagedSettlements()].slice(0, 5);
@@ -75,10 +80,13 @@ export default async function Landing() {
         <h2 id="how-title" className="heading mt-3 text-[36px] md:text-[48px]">
           {l.howTitle}
         </h2>
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="flow relative isolate mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <span aria-hidden className="absolute inset-x-0 top-[37px] -z-10 h-px overflow-hidden bg-lilac/25">
+            <span className="flow-pulse block h-full w-1/4 bg-[linear-gradient(90deg,transparent,var(--color-lilac),var(--color-rose),transparent)]" style={{ transform: "translateX(-100%)" }} />
+          </span>
           {l.steps.map(([title, text], i) => (
             <li key={title} className="card p-6">
-              <span className="badge tabular" aria-hidden>
+              <span className="badge flow-step tabular" style={delay(STEP_GLOW_FIRST_MS + i * STEP_GLOW_GAP_MS)} aria-hidden>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="heading mt-6 text-[20px]">{title}</h3>
