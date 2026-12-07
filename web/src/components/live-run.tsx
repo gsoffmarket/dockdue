@@ -125,7 +125,7 @@ export function LiveRun() {
                   {run?.arrivedAt ? clock(freeLeft > 0 ? freeLeft : -freeLeft) : clock(controlledPolicy.freeSeconds)}
                 </p>
                 <p className="label mt-6">{r.owed}</p>
-                <p className="heading mt-2 text-[28px] tabular">{amount(owed)} tUSD8</p>
+                <p className="heading mt-2 text-[28px] text-money tabular">{amount(owed)} tUSD8</p>
               </div>
             ) : (
               run && <SettledReceipt run={run} />
@@ -184,7 +184,7 @@ function SettledReceipt({ run }: { run: RunView }) {
   ];
   return (
     <div className="card-highlight p-6">
-      <p className="display text-[36px] tabular">{r.paid(amount(run.payoutMicros ? BigInt(run.payoutMicros) : 0n))}</p>
+      <p className="display text-[36px] text-money tabular">{r.paid(amount(run.payoutMicros ? BigInt(run.payoutMicros) : 0n))}</p>
       <dl className="mt-6 border-t border-sapphire">
         {rows.map(([label, value]) => (
           <div key={label} className="flex justify-between border-b border-sapphire py-2.5 text-[15px]">

@@ -23,15 +23,15 @@
   --color-slate: #3c3f44;
 
   --color-lilac: #85a6e9;
-  --color-pulse: #305fbd;
-  --color-aurora: #625fff;
-  --color-rose: #ff7dda;
-  --color-sky: #28b6ff;
 
   --color-edge: #172540;
   --color-inkline: #151e32;
   --color-sapphire: #24375a;
   --color-seam: rgb(255 255 255 / 0.07);
+
+  /* The one light band, for the figure the page is built around. */
+  --color-paper: #eef1f8;
+  --color-ink: #0e111b;
 
   /* Money moving is the one thing the accent marks. */
   --color-money: var(--color-lilac);
@@ -75,7 +75,6 @@ body::before {
   pointer-events: none;
   background:
     radial-gradient(60% 50% at 12% 0%, rgb(98 95 255 / 0.2), transparent 70%),
-    radial-gradient(40% 40% at 92% 38%, rgb(255 125 218 / 0.1), transparent 70%),
     radial-gradient(55% 45% at 28% 92%, rgb(40 98 215 / 0.14), transparent 70%);
 }
 
@@ -83,7 +82,6 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
-  letter-spacing: -0.02em;
 }
 
 ::selection {
@@ -195,14 +193,6 @@ body {
   .btn-ghost:hover {
     background: rgb(255 255 255 / 0.09);
     border-color: rgb(255 255 255 / 0.4);
-  }
-  /* The accent button appears at most once per page, like the source's single gradient call to action. */
-  .btn-accent {
-    background: linear-gradient(90deg, var(--color-pulse), var(--color-aurora));
-    color: var(--color-quartz);
-  }
-  .btn-accent:hover {
-    filter: brightness(1.12);
   }
   .btn:disabled {
     opacity: 0.45;
@@ -329,13 +319,13 @@ body {
     box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.06);
   }
 
-  /* The aurora sits behind a section, never inside a card: a purple bloom above and a pink one below. */
+  /* The aurora sits behind a section, never inside a card: a violet bloom above and a blue one below. */
   .aurora {
     position: relative;
     isolation: isolate;
   }
   /* The glow lives on a pseudo-element so it can fade out at the section's lower edge. Painted on the box
-     itself, the pink bloom centred below the section was cut off in a hard horizontal line. */
+     itself, the lower bloom centred below the section was cut off in a hard horizontal line. */
   .aurora::before {
     content: "";
     position: absolute;
@@ -344,7 +334,7 @@ body {
     pointer-events: none;
     background:
       radial-gradient(79.43% 95.88% at 38.94% -53.46%, rgb(98 95 255 / 0.38) 0, transparent),
-      radial-gradient(27.99% 22.08% at 72.13% 103.46%, rgb(255 125 218 / 0.33) 0, transparent);
+      radial-gradient(27.99% 22.08% at 72.13% 103.46%, rgb(40 98 215 / 0.3) 0, transparent);
     -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
     mask-image: linear-gradient(to bottom, #000 70%, transparent);
   }
