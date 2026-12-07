@@ -45,13 +45,13 @@ export function SiteFooter() {
               {group.links.map((link) => (
                 <li key={link.label}>
                   {"external" in link ? (
-                    <a href={link.href} target="_blank" rel="noreferrer" className="inline-flex min-h-6 items-center gap-1 text-ash transition-colors hover:text-quartz">
+                    <a href={link.href} target="_blank" rel="noreferrer" className="nav-link inline-flex min-h-6 items-center gap-1 text-ash transition-colors hover:text-quartz">
                       {link.label}
                       <span aria-hidden>↗</span>
                       <span className="sr-only">{f.external}</span>
                     </a>
                   ) : (
-                    <Link href={link.href} className="inline-flex min-h-6 items-center text-ash transition-colors hover:text-quartz">
+                    <Link href={link.href} className="nav-link inline-flex min-h-6 items-center text-ash transition-colors hover:text-quartz">
                       {link.label}
                     </Link>
                   )}

@@ -41,11 +41,11 @@ export function SiteHeader() {
         </Link>
         <nav aria-label={copy.nav.primary} className="hidden items-center gap-7 md:flex">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} aria-current={current(link.href) ? "page" : undefined} className="text-[15px] text-ash transition-colors hover:text-quartz aria-[current=page]:text-quartz">
+            <Link key={link.href} href={link.href} aria-current={current(link.href) ? "page" : undefined} className="nav-link text-[15px] text-ash transition-colors hover:text-quartz aria-[current=page]:text-quartz">
               {link.label}
             </Link>
           ))}
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-[15px] text-ash transition-colors hover:text-quartz">
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="nav-link text-[15px] text-ash transition-colors hover:text-quartz">
             {copy.nav.github}
             <span className="sr-only"> {copy.footer.external}</span>
           </a>
