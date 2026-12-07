@@ -6,7 +6,8 @@
    - Links use frosted lilac, not signal blue: #2862d7 on the abyss canvas is under 4.5:1, so it fails
      WCAG AA for body-size text.
    - Status colours: the source has none, but money states must be told apart. Three muted hues are
-     added, always paired with a word and a shape, never used as fills or for decoration. */
+     added, always paired with a word and a shape, never used as fills or for decoration.
+   - Surfaces are liquid glass rather than opaque navy. See the note above .card. */
 
 @theme {
   --color-void: #0b0c0e;
@@ -30,6 +31,7 @@
   --color-edge: #172540;
   --color-inkline: #151e32;
   --color-sapphire: #24375a;
+  --color-seam: rgb(255 255 255 / 0.07);
 
   --color-paid: #8fd6a8;
   --color-waiting: #f1c879;
@@ -55,6 +57,21 @@ html {
   /* Clears the sticky 64px header when jumping to an anchor. */
   scroll-padding-top: 88px;
   color-scheme: dark;
+}
+
+/* The light the glass bends. A fixed field of three dim blooms sits behind the whole page, so every pane
+   picks up a different colour as it scrolls past. Without it the glass would blur a flat canvas and read
+   as plain grey. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 12% 0%, rgb(98 95 255 / 0.2), transparent 70%),
+    radial-gradient(40% 40% at 92% 38%, rgb(255 125 218 / 0.1), transparent 70%),
+    radial-gradient(55% 45% at 28% 92%, rgb(40 98 215 / 0.14), transparent 70%);
 }
 
 body {
@@ -113,7 +130,10 @@ body {
     gap: 8px;
     padding: 4px 12px;
     border-radius: 9999px;
-    background: var(--color-cobalt);
+    background: rgb(18 36 79 / 0.55);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 0 0 1px rgb(133 166 233 / 0.18);
     color: var(--color-lilac);
     font-size: 12px;
     font-weight: 500;
@@ -146,11 +166,16 @@ body {
     border-color: var(--color-mist);
   }
   .btn-ghost {
-    border: 1px solid var(--color-pewter);
+    background: rgb(255 255 255 / 0.04);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
     color: var(--color-quartz);
   }
   .btn-ghost:hover {
-    border-color: var(--color-quartz);
+    background: rgb(255 255 255 / 0.09);
+    border-color: rgb(255 255 255 / 0.4);
   }
   /* The accent button appears at most once per page, like the source's single gradient call to action. */
   .btn-accent {
@@ -175,16 +200,62 @@ body {
     text-decoration-color: var(--color-lilac);
   }
 
-  .card {
-    background: var(--color-deep);
-    border: 1px solid var(--color-edge);
+  /* Liquid glass. Smoked navy rather than frosted white, so text keeps its contrast and the page stays
+     midnight. Each pane blurs and saturates whatever passes behind it, carries a sheen across its top
+     half, and catches light on its rim from the top left, where the aurora sits, with a faint lilac
+     bounce along the opposite edge. Three thicknesses: .glass-bar for the nav, .card and .glass for
+     panes and controls, and .card-highlight, a heavier and more tinted lens for the one figure a view
+     exists to show. Opaque fallbacks are at the end of this file. */
+  .glass,
+  .card,
+  .card-highlight {
+    --glass-tint: rgb(13 23 43 / 0.58);
+    --glass-rim: rgb(255 255 255 / 0.3);
+    position: relative;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 45%), var(--glass-tint);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    backdrop-filter: blur(22px) saturate(170%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), var(--shadow-card);
+  }
+  .card,
+  .card-highlight {
     border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
   }
   .card-highlight {
-    background: var(--color-cobalt);
-    border: 1px solid #1e2b48;
-    border-radius: var(--radius-card);
+    --glass-tint: rgb(18 36 79 / 0.66);
+    --glass-rim: rgb(255 255 255 / 0.42);
+  }
+  /* The rim is a 1px gradient ring cut out with a mask, because a border cannot fade along its length. */
+  .glass::before,
+  .card::before,
+  .card-highlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(140deg, var(--glass-rim), rgb(255 255 255 / 0.05) 28%, transparent 55%, rgb(133 166 233 / 0.22));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* The lens alone carries a specular highlight, a soft oval of light near its top left edge. */
+  .card-highlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(70% 55% at 18% 0%, rgb(255 255 255 / 0.1), transparent 70%);
+    pointer-events: none;
+  }
+
+  .glass-bar {
+    background: linear-gradient(180deg, rgb(11 12 14 / 0.74), rgb(11 12 14 / 0.52));
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.06);
   }
 
   /* The aurora sits behind a section, never inside a card: a purple bloom above and a pink one below. */
@@ -205,6 +276,43 @@ body {
       radial-gradient(27.99% 22.08% at 72.13% 103.46%, rgb(255 125 218 / 0.33) 0, transparent);
     -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
     mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+}
+
+/* Glass falls back to the solid source surfaces when the visitor asks for less transparency or the browser
+   cannot blur a backdrop, since unblurred translucency would put text over moving content. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .card,
+  .badge,
+  .btn-ghost {
+    background: var(--color-deep);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .card-highlight {
+    background: var(--color-cobalt);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .glass-bar {
+    background: var(--color-void);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .card,
+  .badge,
+  .btn-ghost {
+    background: var(--color-deep);
+  }
+  .card-highlight {
+    background: var(--color-cobalt);
+  }
+  .glass-bar {
+    background: var(--color-void);
   }
 }
 
