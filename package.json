@@ -14,7 +14,8 @@
     "test:contracts": "cd contracts && forge test",
     "check:shanghai": "node tools/check-shanghai.mjs contracts/out",
     "abi": "node tools/export-abi.mjs",
-    "check": "pnpm typecheck && pnpm test && pnpm test:contracts && cd contracts && forge fmt --check"
+    "check": "pnpm typecheck && pnpm test && pnpm test:contracts && cd contracts && forge fmt --check",
+    "verify:bytecode": "pnpm --filter web exec tsx scripts/verify-bytecode.ts"
   },
   "pnpm": {
     "onlyBuiltDependencies": ["esbuild", "sharp", "@tailwindcss/oxide"]
