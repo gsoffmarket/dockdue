@@ -106,7 +106,7 @@ export function LiveRun() {
         <>
           <ol className="mt-8 grid gap-4 text-[15px] sm:grid-cols-2 lg:grid-cols-4">
             {r.preview.map((label, i) => (
-              <li key={label} className="border-t border-edge pt-4">
+              <li key={label} className="border-t border-line pt-4">
                 <span className="block text-[13px] text-ash tabular">{String(i + 1).padStart(2, "0")}</span>
                 <span className="mt-1 block">{label}</span>
               </li>
@@ -127,7 +127,7 @@ export function LiveRun() {
 
       {phase !== "idle" && (
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
-          <ol className="space-y-0 border-t border-edge lg:col-span-7" aria-live="polite">
+          <ol className="space-y-0 border-t border-line lg:col-span-7" aria-live="polite">
             <Row done={!!run} active={phase === "claiming"} label={r.starting} tx={run?.steps.find((s) => s.step === "fund")?.txHash} />
             <Row done={!!run?.arrivedAt} active={phase === "arriving"} label={run?.arrivedAt ? r.arrived : r.arriving} tx={run?.steps.find((s) => s.step === "arrival")?.txHash} signers />
             <Row done={!!run?.departedAt} active={phase === "departing"} label={run?.departedAt ? r.departed : r.departing} tx={run?.steps.find((s) => s.step === "candidate")?.txHash} signers />
@@ -136,7 +136,7 @@ export function LiveRun() {
 
           <div className="lg:col-span-5">
             {phase !== "settled" ? (
-              <div className="border-t border-edge pt-6">
+              <div className="border-t border-line pt-6">
                 <p className="label">{freeLeft > 0 || !run?.arrivedAt ? r.free : r.detention}</p>
                 <p className="display mt-3 text-[64px] tabular" aria-live="off">
                   {run?.arrivedAt ? clock(freeLeft > 0 ? freeLeft : -freeLeft) : clock(controlledPolicy.freeSeconds)}
@@ -152,7 +152,7 @@ export function LiveRun() {
       )}
 
       {error && (
-        <div role="alert" className="mt-8 flex flex-wrap items-center gap-4 border-t border-edge pt-6">
+        <div role="alert" className="mt-8 flex flex-wrap items-center gap-4 border-t border-line pt-6">
           <StatusMark tone="held" label={error} />
           <button type="button" onClick={() => retry.current()} className="btn btn-ghost">
             {r.retry}
@@ -165,7 +165,7 @@ export function LiveRun() {
 
 function Row({ done, active, label, tx, signers = false }: { done: boolean; active: boolean; label: string; tx?: string; signers?: boolean }) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 border-b border-edge py-4 text-[15px]">
+    <li className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-4 text-[15px]">
       <span className="flex items-center gap-3">
         <StatusMark tone={done ? "paid" : active ? "waiting" : "neutral"} label={label} />
         {signers && done && <span className="muted text-[13px]">{copy.proof.keysLabel}</span>}
@@ -202,9 +202,9 @@ function SettledReceipt({ run }: { run: RunView }) {
   return (
     <div className="card-highlight p-6">
       <p className="display text-[36px] text-money tabular">{r.paid(amount(run.payoutMicros ? BigInt(run.payoutMicros) : 0n))}</p>
-      <dl className="mt-6 border-t border-sapphire">
+      <dl className="mt-6 border-t border-line">
         {rows.map(([label, value]) => (
-          <div key={label} className="flex justify-between border-b border-sapphire py-2.5 text-[15px]">
+          <div key={label} className="flex justify-between border-b border-line py-2.5 text-[15px]">
             <dt className="text-ash">{label}</dt>
             <dd className="tabular">{value}</dd>
           </div>

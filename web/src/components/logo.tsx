@@ -23,7 +23,7 @@ export function LogoMark({ size }: { size: number }) {
 /// which makes the mark 1.12 times the font size.
 export function Logo({ fontSize }: { fontSize: number }) {
   return (
-    <span className="flex items-center gap-[0.34em] font-display font-semibold leading-none tracking-[-0.03em]" style={{ fontSize }}>
+    <span className="flex items-center gap-[0.34em] font-brand font-semibold leading-none tracking-[-0.03em]" style={{ fontSize }}>
       <LogoMark size={Math.round(fontSize * 1.12)} />
       {copy.brand.name}
     </span>

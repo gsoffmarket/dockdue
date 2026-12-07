@@ -105,7 +105,7 @@ export function DetentionMeter() {
           </div>
         </div>
 
-        <div className="mt-6 flex items-baseline justify-between border-t border-sapphire pt-5">
+        <div className="mt-6 flex items-baseline justify-between border-t border-line pt-5">
           <p className="text-[15px] text-mist">{settled ? m.paid : m.owed}</p>
           <p className="heading text-[28px] text-money tabular">
             {owed} <span className="text-[15px] text-ash">tUSD8</span>

@@ -33,8 +33,8 @@ export function SiteHeader() {
   const current = (href: string) => (href === "/proof" || href === "/agent") && pathname.startsWith(href);
 
   return (
-    <header className="glass-bar sticky top-0 z-30">
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:px-8">
+    <header className="sticky top-3 z-30 px-3 md:top-4">
+      <div className="glass-bar mx-auto flex h-14 max-w-[1080px] items-center justify-between rounded-full pl-5 pr-2">
         <Link href="/" className="flex min-h-11 items-center" aria-label={`${copy.brand.name} home`}>
           <Logo fontSize={22} />
         </Link>
@@ -55,7 +55,7 @@ export function SiteHeader() {
         <button
           ref={button}
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-pewter md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-white/5 md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? copy.nav.closeMenu : copy.nav.openMenu}
@@ -67,7 +67,7 @@ export function SiteHeader() {
           </span>
         </button>
       </div>
-      <nav id="mobile-menu" aria-label={copy.nav.primary} hidden={!open} className="border-t border-seam px-5 pb-6 md:hidden">
+      <nav id="mobile-menu" aria-label={copy.nav.primary} hidden={!open} className="glass-bar mx-auto mt-2 max-w-[1080px] rounded-[24px] px-5 pb-5 md:hidden">
         <ul className="flex flex-col">
           {links.map((link) => (
             <li key={link.href} className="border-b border-seam">

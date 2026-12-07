@@ -22,47 +22,49 @@ export default async function Landing() {
 
   return (
     <>
-      <div className="aurora overflow-x-clip">
-        <section className="mx-auto grid max-w-[1200px] items-center gap-14 px-5 pb-24 pt-12 md:px-8 md:pt-20 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <ul className="enter flex flex-wrap gap-2">
-              {l.badges.map((badge) => (
-                <li key={badge} className="badge">
-                  {badge}
-                </li>
-              ))}
-            </ul>
-            <h1 className="display mt-6 text-[44px] sm:text-[56px] lg:text-[64px]">
-              <span className="enter-line">
-                <span style={delay(80)}>{l.titleLead}</span>
-              </span>{" "}
-              <span className="enter-line">
-                <span style={delay(160)}>
-                  {l.titleEmphasis}
-                </span>
+      <div className="spotlight overflow-x-clip">
+        <section className="mx-auto flex max-w-[1200px] flex-col items-center px-5 pb-28 pt-16 text-center md:px-8 md:pt-24">
+          <ul className="enter flex flex-wrap justify-center gap-2">
+            {l.badges.map((badge) => (
+              <li key={badge} className="badge">
+                {badge}
+              </li>
+            ))}
+          </ul>
+          <h1 className="display mt-7 text-[48px] sm:text-[72px] lg:text-[88px]">
+            <span className="enter-line">
+              <span className="sheen text-balance" style={delay(80)}>
+                {l.titleLead}
               </span>
-            </h1>
-            <p className="body enter mt-6 max-w-[500px] text-[17px] leading-relaxed" style={delay(420)}>
-              {l.body}
-            </p>
-            <div className="enter mt-8 flex flex-wrap gap-3" style={delay(480)}>
-              <Link href="/proof#live" className="btn btn-solid">
-                {l.primary}
-              </Link>
-              <Link href="/#how" className="btn btn-ghost">
-                {l.secondary}
-              </Link>
-            </div>
-            <p className="muted enter mt-6 text-[13px]" style={delay(540)}>
-              {copy.brand.testnet}
-            </p>
+            </span>{" "}
+            <span className="enter-line">
+              <span className="sheen text-balance" style={delay(160)}>
+                {l.titleEmphasis}
+              </span>
+            </span>
+          </h1>
+          <p className="body enter mt-7 max-w-[540px] text-[18px] leading-relaxed" style={delay(420)}>
+            {l.body}
+          </p>
+          <div className="enter mt-9 flex flex-wrap justify-center gap-3" style={delay(480)}>
+            <Link href="/proof#live" className="btn btn-solid">
+              {l.primary}
+            </Link>
+            <Link href="/#how" className="btn btn-ghost">
+              {l.secondary}
+            </Link>
           </div>
-          <DetentionMeter />
+          <p className="muted enter mt-6 text-[13px]" style={delay(540)}>
+            {copy.brand.testnet}
+          </p>
+          <div className="mt-16 w-full max-w-[640px] text-left md:mt-20">
+            <DetentionMeter />
+          </div>
         </section>
       </div>
 
       <section aria-labelledby="problem" className="bg-paper text-ink">
-        <div className="mx-auto max-w-[1200px] px-5 py-24 md:px-8 md:py-32">
+        <div className="reveal mx-auto max-w-[1200px] px-5 py-24 md:px-8 md:py-32">
           <h2 id="problem" className="display text-[72px] leading-[0.95] sm:text-[104px] lg:text-[136px]">
             {l.problemFigure}
           </h2>
@@ -76,7 +78,7 @@ export default async function Landing() {
         </div>
       </section>
 
-      <section id="how" aria-labelledby="how-title" className="mx-auto max-w-[1200px] px-5 py-24 md:px-8">
+      <section id="how" aria-labelledby="how-title" className="reveal mx-auto max-w-[1200px] px-5 py-24 md:px-8">
         <h2 id="how-title" className="heading text-[36px] md:text-[48px]">
           {l.howTitle}
         </h2>
@@ -96,7 +98,7 @@ export default async function Landing() {
         </StepFlow>
       </section>
 
-      <section aria-labelledby="dev-title" className="mx-auto max-w-[1200px] overflow-x-clip px-5 py-20 md:px-8">
+      <section aria-labelledby="dev-title" className="reveal mx-auto max-w-[1200px] overflow-x-clip px-5 py-20 md:px-8">
         <p className="label">{l.devLabel}</p>
         <h2 id="dev-title" className="heading mt-3 text-[36px] md:text-[48px]">
           {l.devTitle}
@@ -107,7 +109,7 @@ export default async function Landing() {
         </div>
       </section>
 
-      <section aria-labelledby="agent-title" className="mx-auto max-w-[1200px] px-5 py-20 md:px-8">
+      <section aria-labelledby="agent-title" className="reveal mx-auto max-w-[1200px] px-5 py-20 md:px-8">
         <p className="label">{l.agentLabel}</p>
         <h2 id="agent-title" className="heading mt-3 max-w-[18ch] text-[36px] md:text-[48px]">
           {l.agentTitle}
@@ -120,12 +122,12 @@ export default async function Landing() {
           <div className="card-highlight p-8">
             <h3 className="label">{l.agentCannot}</h3>
             <AgentList lines={l.cannot} marker="border-[1.5px] border-mist" />
-            <p className="muted mt-8 border-t border-sapphire pt-5 text-[14px] leading-relaxed">{l.cannotNote}</p>
+            <p className="muted mt-8 border-t border-line pt-5 text-[14px] leading-relaxed">{l.cannotNote}</p>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="proof-title" className="mx-auto max-w-[1200px] px-5 py-20 md:px-8">
+      <section aria-labelledby="proof-title" className="reveal mx-auto max-w-[1200px] px-5 py-20 md:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <h2 id="proof-title" className="heading max-w-[16ch] text-[36px] md:text-[48px]">
@@ -142,9 +144,9 @@ export default async function Landing() {
         <p className="muted mt-4 text-[14px]">{l.proofCaveat}</p>
       </section>
 
-      <div className="aurora">
-        <section aria-labelledby="close-title" className="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-8">
-          <h2 id="close-title" className="display mx-auto max-w-[16ch] text-[40px] md:text-[56px]">
+      <div className="spotlight">
+        <section aria-labelledby="close-title" className="reveal mx-auto max-w-[1200px] px-5 py-32 text-center md:px-8">
+          <h2 id="close-title" className="display sheen mx-auto max-w-[16ch] text-[44px] md:text-[64px]">
             {l.closeTitle}
           </h2>
           <Link href="/proof#live" className="btn btn-solid mt-10">

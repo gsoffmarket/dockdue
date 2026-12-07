@@ -84,7 +84,7 @@ export function HeroScenes() {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-[-10%] inset-y-[5%] -z-10"
-          style={{ background: "radial-gradient(45% 50% at 35% 40%, rgb(98 95 255 / 0.38), transparent 70%), radial-gradient(35% 40% at 75% 75%, rgb(40 98 215 / 0.26), transparent 70%)" }}
+          style={{ background: "radial-gradient(50% 50% at 40% 45%, rgb(133 166 233 / 0.16), transparent 70%)" }}
         />
         <Panel file={sc.files.terms} lines={sc.terms} className="col-span-12 sm:col-span-7 sm:col-start-1 sm:row-start-1" />
         <Panel swap={selected} file={sc.files.times} lines={scene.times} className="col-span-12 -mt-3 sm:col-span-7 sm:col-start-6 sm:row-start-1 sm:mt-24" />
@@ -94,11 +94,11 @@ export function HeroScenes() {
   );
 }
 
-/// Panel is one editor window. Panels overlap, so unlike other cards they blur what is behind them. A panel whose swap value changes re-mounts only its code, so the next outcome
+/// Panel is one editor window. A panel whose swap value changes re-mounts only its code, so the next outcome
 /// dissolves in while the window itself stays put.
 function Panel({ file, lines, swap = 0, className }: { file: string; lines: readonly Line[]; swap?: number; className: string }) {
   return (
-    <figure className={`card overflow-hidden backdrop-blur-[22px] [--shadow-card:var(--shadow-float)] ${className}`}>
+    <figure className={`card overflow-hidden [--shadow-card:var(--shadow-float)] ${className}`}>
       <figcaption className="border-b border-seam px-4 py-2.5 text-[13px] text-ash">{file}</figcaption>
       <pre className="overflow-x-auto p-4 font-mono text-[12.5px] leading-[1.7]">
         <code key={swap} className="dissolve block">

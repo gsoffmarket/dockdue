@@ -139,7 +139,7 @@ function StopReceipt({ stop }: { stop: Stop }) {
       ) : (
         <p className="mt-6 text-[17px] leading-relaxed">{s.noReceipt}</p>
       )}
-      <dl className="mt-8 border-t border-sapphire">
+      <dl className="mt-8 border-t border-line">
         {(
           [
             [copy.run.reserved, amount(stop.terms.maxPayoutMicros)],
@@ -147,7 +147,7 @@ function StopReceipt({ stop }: { stop: Stop }) {
             [copy.run.returned, amount(refund)],
           ] as const
         ).map(([label, value]) => (
-          <div key={label} className="flex justify-between border-b border-sapphire py-3 text-[15px]">
+          <div key={label} className="flex justify-between border-b border-line py-3 text-[15px]">
             <dt className="text-ash">{label}</dt>
             <dd className="tabular">{value}</dd>
           </div>
