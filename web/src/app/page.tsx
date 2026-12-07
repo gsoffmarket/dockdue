@@ -3,6 +3,7 @@ import { copy } from "@/copy";
 import { DetentionMeter } from "@/components/detention-meter";
 import { HeroScenes } from "@/components/hero-scenes";
 import { SettlementsTable } from "@/components/settlements-table";
+import { StepFlow } from "@/components/step-flow";
 import { ATRI_URL } from "@/lib/links";
 import { liveSettlements, stagedSettlements } from "@/server/proof-data";
 
@@ -79,7 +80,7 @@ export default async function Landing() {
         <h2 id="how-title" className="heading text-[36px] md:text-[48px]">
           {l.howTitle}
         </h2>
-        <ol className="flow relative isolate mt-14 grid gap-10 lg:grid-cols-4 lg:gap-8">
+        <StepFlow className="relative isolate mt-14 grid gap-10 lg:grid-cols-4 lg:gap-8">
           <span aria-hidden className="absolute bottom-2 left-[4px] top-2 -z-10 w-px bg-lilac/25 lg:hidden" />
           <span aria-hidden className="absolute inset-x-0 top-[4px] -z-10 hidden h-px overflow-hidden bg-lilac/25 lg:block">
             <span className="flow-pulse block h-full w-1/4 bg-[linear-gradient(90deg,transparent,var(--color-lilac),transparent)]" style={{ transform: "translateX(-100%)" }} />
@@ -92,7 +93,7 @@ export default async function Landing() {
               <p className="body mt-2 max-w-[34ch] text-[15px] leading-relaxed">{text}</p>
             </li>
           ))}
-        </ol>
+        </StepFlow>
       </section>
 
       <section aria-labelledby="dev-title" className="mx-auto max-w-[1200px] px-5 py-20 md:px-8">
