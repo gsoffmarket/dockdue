@@ -133,9 +133,7 @@ body {
     gap: 8px;
     padding: 4px 12px;
     border-radius: 9999px;
-    background: rgb(18 36 79 / 0.55);
-    -webkit-backdrop-filter: blur(12px) saturate(160%);
-    backdrop-filter: blur(12px) saturate(160%);
+    background: rgb(18 36 79 / 0.7);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 0 0 1px rgb(133 166 233 / 0.18);
     color: var(--color-lilac);
     font-size: 12px;
@@ -161,7 +159,7 @@ body {
       transform 150ms var(--ease-settle),
       background-color 150ms var(--ease-settle),
       border-color 150ms var(--ease-settle),
-      filter 150ms var(--ease-settle);
+      box-shadow 150ms var(--ease-settle);
   }
   /* Buttons step up 1px under a fine pointer and sink on press, so a hover and a click each show a move. */
   @media (hover: hover) and (pointer: fine) {
@@ -178,9 +176,9 @@ body {
     color: #050606;
     border: 1px solid var(--color-quartz);
   }
+  /* The white button keeps its colour on hover, since greying reads as disabled; it lifts on a lilac glow. */
   .btn-solid:hover {
-    background: var(--color-mist);
-    border-color: var(--color-mist);
+    box-shadow: 0 8px 22px -6px rgb(133 166 233 / 0.55);
   }
   .btn-ghost {
     background: rgb(255 255 255 / 0.04);
@@ -245,7 +243,9 @@ body {
      half, and catches light on its rim from the top left, where the aurora sits, with a faint lilac
      bounce along the opposite edge. Three thicknesses: .glass-bar for the nav, .card and .glass for
      panes and controls, and .card-highlight, a heavier and more tinted lens for the one figure a view
-     exists to show. Opaque fallbacks are at the end of this file. */
+     exists to show. Only .glass and .card-highlight blur what is behind them: a plain card sits over the
+     page's already soft blooms, where a blur changes nothing visible but costs a compositing layer each,
+     enough to make scrolling paint late on phones. Opaque fallbacks are at the end of this file. */
   .glass,
   .card,
   .card-highlight {
@@ -255,9 +255,15 @@ body {
     --my: -999px;
     position: relative;
     background: linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 45%), var(--glass-tint);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), var(--shadow-card);
+  }
+  .card {
+    --glass-tint: rgb(13 23 43 / 0.74);
+  }
+  .glass,
+  .card-highlight {
     -webkit-backdrop-filter: blur(22px) saturate(170%);
     backdrop-filter: blur(22px) saturate(170%);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), var(--shadow-card);
   }
   .card,
   .card-highlight {
@@ -292,11 +298,10 @@ body {
       linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 45%),
       var(--glass-tint);
   }
-  /* Light follows the pointer across any glass surface: a soft pool on the pane, and a brighter spot
-     where it meets the rim (the first layer of ::before). glass-light.tsx writes --mx and --my. */
-  .glass::after,
-  .card::after,
-  .card-highlight::after {
+  /* Light follows the pointer across glass controls only: a soft pool on the control, and a brighter spot
+     where it meets the rim (the first layer of ::before). On a static card it would suggest a click that
+     does nothing. glass-light.tsx writes --mx and --my. */
+  .glass::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -306,9 +311,7 @@ body {
     transition: opacity 300ms var(--ease-settle);
     pointer-events: none;
   }
-  .glass:hover::after,
-  .card:hover::after,
-  .card-highlight:hover::after {
+  .glass:hover::after {
     opacity: 1;
   }
 
@@ -440,15 +443,13 @@ body {
   .dissolve {
     animation: dissolve-in 200ms var(--ease-settle) both;
   }
-  /* The step flow: a pulse runs along the line behind the glass and each step lights as it passes. It runs
-     once per visit of the pointer or keyboard focus, so nothing loops on its own. If the 2.4 s travel
+  /* The step flow: a pulse runs along the line and each step lights as it passes. step-flow.tsx sets
+     data-seen once, the first time the list is on screen, so it plays once and never loops. If the 2.4 s travel
      changes, update STEP_GLOW_* in app/page.tsx. */
-  .flow:hover .flow-pulse,
-  .flow:focus-within .flow-pulse {
+  .flow[data-seen] .flow-pulse {
     animation: travel 2.4s var(--ease-travel);
   }
-  .flow:hover .flow-step,
-  .flow:focus-within .flow-step {
+  .flow[data-seen] .flow-step {
     animation: glow 700ms var(--ease-settle);
     animation-delay: var(--d);
   }

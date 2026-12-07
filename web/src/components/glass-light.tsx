@@ -2,9 +2,9 @@
 
 import { useEffect } from "react";
 
-const GLASS = ".glass, .card, .card-highlight";
+const GLASS = ".glass";
 
-/// GlassLight lets the light on glass surfaces follow the pointer. One listener for the whole page writes
+/// GlassLight lets the light on glass controls follow the pointer. One listener for the whole page writes
 /// the pointer's position into the hovered pane's --mx and --my, at most once a frame; the CSS draws the
 /// pool of light and the bright spot on the rim. Touch and reduced motion get the resting glass.
 export function GlassLight() {
