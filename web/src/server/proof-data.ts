@@ -89,3 +89,27 @@ export async function latestPaid(): Promise<SettlementRow | undefined> {
   const live = await liveSettlements(5);
   return [...live, ...stagedSettlements()].find((row) => row.payoutMicros !== null && row.payoutMicros > 0n);
 }
+
+export interface StopTransaction {
+  step: string;
+  hash: Hex;
+  confirmMs: number;
+}
+
+/// stopTransactions lists the transactions DockDue sent for one agreement, from the staged snapshot or
+/// the live-run log. An agreement funded outside DockDue's demo has none recorded here.
+export async function stopTransactions(id: Hex): Promise<{ scenario: string; steps: StopTransaction[] } | undefined> {
+  const run = stagedRuns.find((r) => r.agreementId.toLowerCase() === id.toLowerCase());
+  if (run) return { scenario: run.scenario, steps: run.steps.map((s) => ({ step: s.step, hash: s.hash, confirmMs: s.confirmedAtMs - s.submittedAtMs })) };
+  if (!process.env.DATABASE_URL) return undefined;
+  try {
+    const rows = await sql()<{ step: string; tx_hash: Hex; submitted_at: Date; confirmed_at: Date }[]>`
+      select s.step, s.tx_hash, s.submitted_at, s.confirmed_at
+      from runs r join run_steps s on s.run_id = r.id
+      where r.agreement_id = ${id.toLowerCase()} order by s.confirmed_at`;
+    if (rows.length === 0) return undefined;
+    return { scenario: "live", steps: rows.map((row) => ({ step: row.step, hash: row.tx_hash, confirmMs: row.confirmed_at.getTime() - row.submitted_at.getTime() })) };
+  } catch {
+    return undefined;
+  }
+}

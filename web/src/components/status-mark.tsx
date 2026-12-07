@@ -42,3 +42,29 @@ export function scenarioMark(scenario: string): { tone: Tone; label: string } {
       return { tone: "paid", label: copy.scenario.paid };
   }
 }
+
+const CONFLICT = 2;
+
+/// stopMark maps the contract's Status enum, plus the preview reason for a funded stop, to a mark.
+/// A funded stop whose evidence conflicts is shown as held: no amount can be recorded until it is amended.
+export function stopMark(status: number, previewReason: number): { tone: Tone; label: string } {
+  const s = copy.status;
+  switch (status) {
+    case 1:
+      return previewReason === CONFLICT ? { tone: "held", label: s.held } : { tone: "waiting", label: s.funded };
+    case 2:
+      return { tone: "waiting", label: s.candidate };
+    case 3:
+      return { tone: "held", label: s.disputed };
+    case 4:
+      return { tone: "paid", label: s.paid };
+    case 5:
+      return { tone: "neutral", label: s.zero };
+    case 6:
+      return { tone: "paid", label: s.resolved };
+    case 7:
+      return { tone: "neutral", label: s.cancelled };
+    default:
+      return { tone: "neutral", label: s.timeout };
+  }
+}
