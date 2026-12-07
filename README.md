@@ -177,6 +177,7 @@ docs/           architecture
 ## Documentation
 
 - [docs/architecture.md](docs/architecture.md): codemap, invariants, key decisions and defaults applied.
+- [docs/brand.md](docs/brand.md): how the logo is built and used.
 - [SECURITY.md](SECURITY.md): reporting, scope and what the system trusts.
 - [CONTRIBUTING.md](CONTRIBUTING.md): setup and how to make a change.
 - [NOTICE](NOTICE): credits, including the Aevum Starter Kit.
