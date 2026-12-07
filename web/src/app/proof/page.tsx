@@ -5,7 +5,7 @@ import { AddressLink } from "@/components/explorer-link";
 import { BytecodeCheck } from "@/components/bytecode-check";
 import { LiveRun } from "@/components/live-run";
 import { SettlementsTable } from "@/components/settlements-table";
-import { scenarioMark, StatusMark } from "@/components/status-mark";
+import { scenarioMark, StatusMark, type Tone } from "@/components/status-mark";
 import { deployment, explorer, IDENTITY_REGISTRY } from "@/lib/aevum";
 import { seconds, shortHex } from "@/lib/format";
 import { GITHUB_URL } from "@/lib/links";
@@ -87,7 +87,8 @@ export default async function ProofPage() {
           {p.staged}
         </h2>
         <p className="body mt-3 max-w-[560px] text-[15px]">{p.stagedIntro}</p>
-        <ul className="card mt-10 px-6">
+        {stagedRuns.length === 0 && <p className="card body mt-10 p-6 text-[15px]">{p.stagedEmpty}</p>}
+        <ul className="card mt-10 px-6 empty:hidden">
           {stagedRuns.map((run) => (
             <li key={run.agreementId} className="grid gap-4 border-b border-seam last:border-b-0 py-6 md:grid-cols-12">
               <div className="md:col-span-3">
@@ -129,7 +130,7 @@ export default async function ProofPage() {
           <h2 id="measured" className="heading text-[28px] md:text-[36px]">
             {p.measured}
           </h2>
-          <p className="body mt-3 text-[15px]">{m.sample(confirmMs.length)}</p>
+          <p className="body mt-3 text-[15px]">{confirmMs.length ? m.sample(confirmMs.length) : m.none}</p>
         </div>
         <dl className="card grid grid-cols-2 gap-6 p-6 sm:grid-cols-3 lg:col-span-8">
           <Fact label={m.transactions}>
@@ -158,7 +159,7 @@ export default async function ProofPage() {
           {p.observedRows.map((row) => (
             <li key={row.claim} className="grid gap-2 border-b border-seam last:border-b-0 py-5 md:grid-cols-12 md:gap-6">
               <span className="md:col-span-3">
-                <StatusMark tone={row.observed ? "paid" : "neutral"} label={row.observed ? "Observed" : "Not observed"} />
+                <StatusMark {...observedMark(row.evidence)} />
               </span>
               <span className="text-[17px] md:col-span-4">{row.claim}</span>
               <span className="body text-[15px] md:col-span-5">{row.how}</span>
@@ -181,6 +182,20 @@ export default async function ProofPage() {
       </section>
     </div>
   );
+}
+
+type Evidence = (typeof p.observedRows)[number]["evidence"];
+
+/// observedMark marks a claim observed only when its evidence is in the deployment record or a recorded
+/// run, so the page cannot say more than the chain shows. A claim with no evidence key was never built.
+function observedMark(evidence: Evidence): { tone: Tone; label: string } {
+  if (evidence === null) return { tone: "neutral", label: p.notObservedMark };
+  const present =
+    evidence === "core" ? deployment.core !== null
+    : evidence === "agent" ? deployment.agent !== null
+    : evidence === "fund" ? stagedRuns.some((run) => run.steps.some((s) => s.step === "fund"))
+    : stagedRuns.some((run) => run.scenario === evidence);
+  return present ? { tone: "paid", label: p.observedMark } : { tone: "waiting", label: p.pendingMark };
 }
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
