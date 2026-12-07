@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.8.5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Contracts are formatted
+        working-directory: contracts
+        run: forge fmt --check
+
+      - name: Contract tests
+        working-directory: contracts
+        run: forge test
+        env:
+          FOUNDRY_PROFILE: ci
+
+      - name: Bytecode is Shanghai-safe
+        run: pnpm check:shanghai
+
+      # The web app imports a generated ABI; fail if it no longer matches the contract.
+      - name: Generated ABI is current
+        run: pnpm abi && git diff --exit-code web/src/lib/abi.ts
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      # Includes the operator integration test, which runs the real contract on anvil (Shanghai).
+      - name: Web tests
+        run: pnpm test
