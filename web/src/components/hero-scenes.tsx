@@ -12,11 +12,24 @@ const sc = copy.landing.scenes;
 
 type Line = readonly (readonly [string, string])[];
 
+// A dark editor theme tuned for the black canvas. Each kind keeps at least 4.5:1 against the editor
+// background, comments included, since the code is read, not decoration.
 const tokenColor: Record<string, string> = {
-  k: "text-steel",
-  s: "text-quartz",
-  c: "text-ash",
-  p: "text-mist",
+  k: "text-[#c4a7ff]",
+  f: "text-lilac",
+  y: "text-[#9ed2ff]",
+  s: "text-[#a8e6a1]",
+  n: "text-[#ffc799]",
+  e: "text-held",
+  c: "italic text-[#8b8b94]",
+  p: "text-[#d4d4d8]",
+};
+
+// Each file type gets the small badge an editor tab shows beside its name.
+const fileBadge: Record<string, { mark: string; className: string }> = {
+  json: { mark: "{}", className: "text-[#ffc799]" },
+  log: { mark: "≡", className: "text-ash" },
+  ts: { mark: "TS", className: "rounded-[3px] bg-[#3178c6] px-[3px] text-[9px] leading-[14px] text-white" },
 };
 
 export function HeroScenes() {
@@ -94,17 +107,33 @@ export function HeroScenes() {
   );
 }
 
-/// Panel is one editor window. A panel whose swap value changes re-mounts only its code, so the next outcome
-/// dissolves in while the window itself stays put.
+/// Panel is one editor window: a title bar with the window controls and the file's tab, then the code with
+/// its line numbers. A panel whose swap value changes re-mounts only its code, so the next outcome dissolves
+/// in while the window itself stays put.
 function Panel({ file, lines, swap = 0, className }: { file: string; lines: readonly Line[]; swap?: number; className: string }) {
+  const badge = fileBadge[file.split(".").pop() ?? ""];
   return (
-    <figure className={`card overflow-hidden [--shadow-card:var(--shadow-float)] ${className}`}>
-      <figcaption className="border-b border-seam px-4 py-2.5 text-[13px] text-ash">{file}</figcaption>
-      <pre className="overflow-x-auto p-4 font-mono text-[12.5px] leading-[1.7]">
+    <figure className={`card overflow-hidden bg-[#0c0c0e] [--shadow-card:var(--shadow-float)] ${className}`}>
+      <div className="flex h-10 items-end gap-4 border-b border-seam bg-[#151517] pl-4">
+        <span aria-hidden className="flex h-full items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/85" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/85" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/85" />
+        </span>
+        <figcaption className="-mb-px flex h-8 items-center gap-2 rounded-t-lg border-x border-t border-seam bg-[#0c0c0e] px-3 font-mono text-[12px] text-mist">
+          {badge && (
+            <span aria-hidden className={`font-semibold ${badge.className}`}>
+              {badge.mark}
+            </span>
+          )}
+          {file}
+        </figcaption>
+      </div>
+      <pre className="overflow-x-auto py-4 pr-4 font-mono text-[12.5px] leading-[1.75]">
         <code key={swap} className="dissolve block">
           {lines.map((line, n) => (
             <span key={n} className="block whitespace-pre">
-              <span aria-hidden className="mr-4 inline-block w-3 select-none text-right text-slate">
+              <span aria-hidden className="mr-4 inline-block w-9 select-none border-r border-seam pr-3 text-right text-pewter">
                 {n + 1}
               </span>
               {line.map(([kind, text], t) => (
