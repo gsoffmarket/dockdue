@@ -1,21 +1,31 @@
-import { useId } from "react";
+import { copy } from "@/copy";
 
-/// LogoMark draws the DockDue mark: a loading-bay doorway with the payment waiting at its threshold, on the
-/// Aurora accent gradient. It is decorative; the link or text beside it carries the name.
-export function LogoMark({ size = 28 }: { size?: number }) {
-  // Each instance needs its own gradient id, because the header and footer both render the mark.
-  const gradient = useId();
+/// LogoMark draws the DockDue mark, the dial D: a D whose bowl is a half dial, with one needle pivoting on
+/// the bowl's centre. The D is the name; the needle is the meter that runs while a truck waits at the dock.
+///
+/// Construction, on a 48-unit grid: the stem at x 12 from y 9 to 39, the bowl a semicircle of radius 15
+/// centred on (22, 24), a 5-unit stroke with round joins (about the stem weight of Figtree 600 beside it),
+/// and a 4-unit needle from the centre towards one o'clock. The needle is the only colour; the D takes the
+/// text colour, so the mark works in one colour wherever the needle cannot be lilac. See docs/brand.md, and
+/// update app/icon.svg if the geometry changes.
+export function LogoMark({ size }: { size: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className="shrink-0">
-      <defs>
-        <linearGradient id={gradient} x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#305fbd" />
-          <stop offset="1" stopColor="#625fff" />
-        </linearGradient>
-      </defs>
-      <rect width="32" height="32" rx="8" fill={`url(#${gradient})`} />
-      <path d="M9 25V11a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v14" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
-      <circle cx="16" cy="20.5" r="3.2" fill="#fff" />
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden className="shrink-0">
+      <path d="M12 9V39H22A15 15 0 0 0 22 9Z" fill="none" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" />
+      <path d="M22 24 26.5 16.2" stroke="var(--color-lilac)" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="22" cy="24" r="3.2" fill="var(--color-lilac)" />
     </svg>
+  );
+}
+
+/// Logo is the lockup: the mark beside the wordmark, "DockDue" in Figtree 600 tracked to -0.03em. The mark is
+/// sized so the D matches the wordmark's cap height (Figtree's caps are 0.7em; the D is 30 of 48 units),
+/// which makes the mark 1.12 times the font size.
+export function Logo({ fontSize }: { fontSize: number }) {
+  return (
+    <span className="flex items-center gap-[0.34em] font-display font-semibold leading-none tracking-[-0.03em]" style={{ fontSize }}>
+      <LogoMark size={Math.round(fontSize * 1.12)} />
+      {copy.brand.name}
+    </span>
   );
 }
