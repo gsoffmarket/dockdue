@@ -10,8 +10,8 @@ export const revalidate = 30;
 
 const l = copy.landing;
 
-// The step pulse eases in and out over 2.4 s, so it reaches the four badges at uneven times; these offsets
-// light each badge as the pulse passes it on the four-column layout. Change them with the travel duration.
+// The step pulse eases in and out over 2.4 s, so it reaches the four step dots at uneven times; these offsets
+// light each dot as the pulse passes it on the four-column layout. Change them with the travel duration.
 const STEP_GLOW_FIRST_MS = 440;
 const STEP_GLOW_GAP_MS = 260;
 
@@ -36,7 +36,7 @@ export default async function Landing() {
                 <span style={delay(80)}>{l.titleLead}</span>
               </span>{" "}
               <span className="enter-line">
-                <span style={delay(160)} className="underline decoration-lilac decoration-dotted decoration-2 underline-offset-[10px]">
+                <span style={delay(160)}>
                   {l.titleEmphasis}
                 </span>
               </span>
@@ -60,15 +60,14 @@ export default async function Landing() {
         </section>
       </div>
 
-      <section aria-labelledby="problem" className="mx-auto max-w-[1200px] px-5 py-20 md:px-8">
-        <div className="card-highlight p-8 md:p-12">
-          <p className="label">{l.problemLabel}</p>
-          <h2 id="problem" className="display mt-4 text-[48px] md:text-[64px]">
+      <section aria-labelledby="problem" className="bg-paper text-ink">
+        <div className="mx-auto max-w-[1200px] px-5 py-24 md:px-8 md:py-32">
+          <h2 id="problem" className="display text-[72px] leading-[0.95] sm:text-[104px] lg:text-[136px]">
             {l.problemFigure}
           </h2>
-          <p className="body mt-4 max-w-[560px] text-[17px] leading-relaxed">
+          <p className="mt-8 max-w-[640px] text-[20px] leading-snug text-ink/80 md:text-[24px]">
             {l.problemBody}{" "}
-            <a href={ATRI_URL} target="_blank" rel="noreferrer" className="link text-quartz">
+            <a href={ATRI_URL} target="_blank" rel="noreferrer" className="text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink">
               {l.problemSource}
               <span className="sr-only"> {copy.footer.external}</span>
             </a>
@@ -76,22 +75,21 @@ export default async function Landing() {
         </div>
       </section>
 
-      <section id="how" aria-labelledby="how-title" className="mx-auto max-w-[1200px] px-5 py-20 md:px-8">
-        <p className="label">{l.howLabel}</p>
-        <h2 id="how-title" className="heading mt-3 text-[36px] md:text-[48px]">
+      <section id="how" aria-labelledby="how-title" className="mx-auto max-w-[1200px] px-5 py-24 md:px-8">
+        <h2 id="how-title" className="heading text-[36px] md:text-[48px]">
           {l.howTitle}
         </h2>
-        <ol className="flow relative isolate mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <span aria-hidden className="absolute inset-x-0 top-[37px] -z-10 h-px overflow-hidden bg-lilac/25">
-            <span className="flow-pulse block h-full w-1/4 bg-[linear-gradient(90deg,transparent,var(--color-lilac),var(--color-rose),transparent)]" style={{ transform: "translateX(-100%)" }} />
+        <ol className="flow relative isolate mt-14 grid gap-10 lg:grid-cols-4 lg:gap-8">
+          <span aria-hidden className="absolute bottom-2 left-[4px] top-2 -z-10 w-px bg-lilac/25 lg:hidden" />
+          <span aria-hidden className="absolute inset-x-0 top-[4px] -z-10 hidden h-px overflow-hidden bg-lilac/25 lg:block">
+            <span className="flow-pulse block h-full w-1/4 bg-[linear-gradient(90deg,transparent,var(--color-lilac),transparent)]" style={{ transform: "translateX(-100%)" }} />
           </span>
-          {l.steps.map(([title, text], i) => (
-            <li key={title} className="card p-6">
-              <span className="badge flow-step tabular" style={delay(STEP_GLOW_FIRST_MS + i * STEP_GLOW_GAP_MS)} aria-hidden>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="heading mt-6 text-[20px]">{title}</h3>
-              <p className="body mt-2 text-[15px] leading-relaxed">{text}</p>
+          {l.steps.map(([title, text, when], i) => (
+            <li key={title} className="relative pl-8 lg:pl-0">
+              <span aria-hidden className="flow-step absolute left-0 top-0 block h-[9px] w-[9px] rounded-full bg-lilac lg:static" style={delay(STEP_GLOW_FIRST_MS + i * STEP_GLOW_GAP_MS)} />
+              <p className="text-[13px] text-ash lg:mt-6">{when}</p>
+              <h3 className="heading mt-2 text-[24px]">{title}</h3>
+              <p className="body mt-2 max-w-[34ch] text-[15px] leading-relaxed">{text}</p>
             </li>
           ))}
         </ol>
@@ -113,17 +111,23 @@ export default async function Landing() {
         <h2 id="agent-title" className="heading mt-3 max-w-[18ch] text-[36px] md:text-[48px]">
           {l.agentTitle}
         </h2>
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          <AgentList title={l.agentCan} lines={l.can} marker="rounded-full bg-lilac" />
-          <AgentList title={l.agentCannot} lines={l.cannot} marker="border-[1.5px] border-pewter" />
+        <div className="mt-12 grid items-start gap-12 md:grid-cols-2 md:gap-8">
+          <div className="md:pt-8">
+            <h3 className="label">{l.agentCan}</h3>
+            <AgentList lines={l.can} marker="rounded-full bg-lilac" />
+          </div>
+          <div className="card-highlight p-8">
+            <h3 className="label">{l.agentCannot}</h3>
+            <AgentList lines={l.cannot} marker="border-[1.5px] border-mist" />
+            <p className="muted mt-8 border-t border-sapphire pt-5 text-[14px] leading-relaxed">{l.cannotNote}</p>
+          </div>
         </div>
       </section>
 
       <section aria-labelledby="proof-title" className="mx-auto max-w-[1200px] px-5 py-20 md:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="label">{l.proofLabel}</p>
-            <h2 id="proof-title" className="heading mt-3 max-w-[16ch] text-[36px] md:text-[48px]">
+            <h2 id="proof-title" className="heading max-w-[16ch] text-[36px] md:text-[48px]">
               {l.proofTitle}
             </h2>
           </div>
@@ -156,18 +160,15 @@ function delay(ms: number) {
   return { "--d": `${ms}ms` } as React.CSSProperties;
 }
 
-function AgentList({ title, lines, marker }: { title: string; lines: readonly string[]; marker: string }) {
+function AgentList({ lines, marker }: { lines: readonly string[]; marker: string }) {
   return (
-    <div className="card p-6 md:p-8">
-      <h3 className="label">{title}</h3>
-      <ul className="mt-6 space-y-4 text-[17px] leading-snug">
-        {lines.map((line) => (
-          <li key={line} className="flex items-baseline gap-3">
-            <span aria-hidden className={`inline-block h-2 w-2 shrink-0 -translate-y-0.5 ${marker}`} />
-            {line}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="mt-6 space-y-4 text-[19px] leading-snug">
+      {lines.map((line) => (
+        <li key={line} className="flex items-baseline gap-3">
+          <span aria-hidden className={`inline-block h-2 w-2 shrink-0 -translate-y-0.5 ${marker}`} />
+          {line}
+        </li>
+      ))}
+    </ul>
   );
 }

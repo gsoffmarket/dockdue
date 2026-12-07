@@ -37,7 +37,7 @@ export function SettlementsTable({ rows }: { rows: SettlementRow[] }) {
                   <StatusMark {...mark} />
                 </td>
                 <td className="py-4 pl-6 text-right tabular">{amount(row.reservedMicros)}</td>
-                <td className="py-4 pl-6 text-right tabular">{amount(row.payoutMicros)}</td>
+                <td className="py-4 pl-6 text-right text-money tabular">{amount(row.payoutMicros)}</td>
                 <td className="py-4 pl-6 text-right tabular">{amount(row.refundMicros)}</td>
                 <td className="py-4 pl-6 text-right tabular">{seconds(row.closeConfirmMs)}</td>
                 <td className="py-4 pl-6">

@@ -13,9 +13,9 @@ const sc = copy.landing.scenes;
 type Line = readonly (readonly [string, string])[];
 
 const tokenColor: Record<string, string> = {
-  k: "text-rose",
-  s: "text-sky",
-  c: "text-steel",
+  k: "text-steel",
+  s: "text-quartz",
+  c: "text-ash",
   p: "text-mist",
 };
 
@@ -84,7 +84,7 @@ export function HeroScenes() {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-[-10%] inset-y-[5%] -z-10"
-          style={{ background: "radial-gradient(45% 50% at 35% 40%, rgb(98 95 255 / 0.38), transparent 70%), radial-gradient(35% 40% at 75% 75%, rgb(255 125 218 / 0.26), transparent 70%)" }}
+          style={{ background: "radial-gradient(45% 50% at 35% 40%, rgb(98 95 255 / 0.38), transparent 70%), radial-gradient(35% 40% at 75% 75%, rgb(40 98 215 / 0.26), transparent 70%)" }}
         />
         <Panel file={sc.files.terms} lines={sc.terms} className="col-span-12 sm:col-span-7 sm:col-start-1 sm:row-start-1" />
         <Panel swap={selected} file={sc.files.times} lines={scene.times} className="col-span-12 -mt-3 sm:col-span-7 sm:col-start-6 sm:row-start-1 sm:mt-24" />
