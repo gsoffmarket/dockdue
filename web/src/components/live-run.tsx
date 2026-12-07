@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPublicClient, http, type Hex } from "viem";
 import { copy } from "@/copy";
-import { aevum, core, explorer, TUSD8 } from "@/lib/aevum";
+import { aevum, core, deployment, explorer, TUSD8 } from "@/lib/aevum";
 import { payout } from "@/lib/detention";
 import { amount, clock, seconds, shortHex } from "@/lib/format";
 import { decodeSettlement, type Settlement } from "@/lib/settlement";
@@ -103,9 +103,16 @@ export function LiveRun() {
       </div>
 
       {phase === "idle" && (
-        <button type="button" onClick={start} className="btn btn-solid mt-8">
-          {r.start}
-        </button>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <button type="button" onClick={start} disabled={!deployment.core} aria-describedby={deployment.core ? undefined : "run-not-ready"} className="btn btn-solid">
+            {r.start}
+          </button>
+          {!deployment.core && (
+            <p id="run-not-ready" className="muted text-[14px]">
+              {r.notReady}
+            </p>
+          )}
+        </div>
       )}
 
       {phase !== "idle" && (
