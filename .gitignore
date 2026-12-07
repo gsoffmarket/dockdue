@@ -12,3 +12,8 @@ contracts/broadcast/*/31337/
 coverage/
 *.log
 .DS_Store
+web/next-env.d.ts
+*.tsbuildinfo
+# Written by `next dev` for coding agents; not part of the project.
+web/AGENTS.md
+.claude/

@@ -1,0 +1,8 @@
+{
+  "chainId": 44005,
+  "commit": "",
+  "compiler": { "solc": "0.8.28", "evmVersion": "shanghai", "optimizerRuns": 200, "viaIR": true },
+  "core": null,
+  "agent": null,
+  "roles": null
+}

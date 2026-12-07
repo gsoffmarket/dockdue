@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* DockDue on the Clyde design system: near-black canvas, bone text, one soft serif for display sizes,
+   a grotesk below 36px, hairlines instead of shadows, pills for every control.
+   Departures from the source system, each deliberate:
+   - Fonts: Recoleta and Oldschool Grotesk are commercial, so Fraunces (SOFT axis, OFL) and Geist (OFL)
+     stand in. Geist Mono is added for hashes and addresses, which the source system never shows.
+   - Status colours: the source is achromatic, but money states must be told apart. Three muted hues
+     are added, always paired with a word and a shape, never used as fills or for decoration. */
+
+@theme {
+  --color-obsidian: #000000;
+  --color-char: #1a1a1a;
+  --color-graphite: #2a2a2a;
+  --color-slate: #7d7d7d;
+  --color-bone: #f6f6f4;
+  --color-paper: #ffffff;
+
+  --color-paid: #8fd6a8;
+  --color-waiting: #f1c879;
+  --color-held: #f4978e;
+  --color-paid-ink: #0b7a4b;
+  --color-waiting-ink: #8a4f00;
+  --color-held-ink: #b42318;
+
+  --font-display: var(--font-fraunces), "Times New Roman", serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-input: 4px;
+  --radius-link: 12px;
+  --radius-card: 16px;
+  --radius-panel: 38px;
+  --radius-pill: 100px;
+
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --text-body: rgb(246 246 244 / 0.72);
+  --text-muted: rgb(246 246 244 / 0.56);
+}
+
+html {
+  background: var(--color-obsidian);
+  color: var(--color-bone);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  font-feature-settings: "liga", "clig";
+}
+
+::selection {
+  background: var(--color-bone);
+  color: var(--color-obsidian);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bone);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .heading {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .body {
+    color: var(--text-body);
+  }
+  .muted {
+    color: var(--text-muted);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 14px 26px;
+    border-radius: var(--radius-pill);
+    font-size: 15px;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 120ms var(--ease-settle), color 120ms var(--ease-settle), border-color 120ms var(--ease-settle);
+  }
+  .btn-solid {
+    background: var(--color-bone);
+    color: var(--color-obsidian);
+    border: 1px solid var(--color-bone);
+  }
+  .btn-solid:hover {
+    background: transparent;
+    color: var(--color-bone);
+  }
+  .btn-ghost {
+    border: 1px solid rgb(246 246 244 / 0.5);
+    color: var(--color-bone);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-bone);
+    background: var(--color-bone);
+    color: var(--color-obsidian);
+  }
+  .btn-ink {
+    background: var(--color-obsidian);
+    color: var(--color-bone);
+    border: 1px solid var(--color-obsidian);
+  }
+  .btn-ink:hover {
+    background: transparent;
+    color: var(--color-obsidian);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: rgb(246 246 244 / 0.35);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 120ms var(--ease-settle);
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .hairline {
+    border-color: var(--color-char);
+  }
+
+  .label {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-muted);
+  }
+
+  .card-bone {
+    background: var(--color-bone);
+    color: var(--color-obsidian);
+    border-radius: var(--radius-card);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

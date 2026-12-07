@@ -1,0 +1,36 @@
+{
+  "name": "web",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "stage": "tsx scripts/stage.ts",
+    "pool": "tsx scripts/pool.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "5.108.6",
+    "next": "16.5.0",
+    "postgres": "4.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "viem": "2.58.10",
+    "wagmi": "2.19.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
