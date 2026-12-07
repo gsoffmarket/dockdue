@@ -54,6 +54,8 @@ html {
   color: var(--color-quartz);
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
+  /* Clears the sticky 64px header when jumping to an anchor. */
+  scroll-padding-top: 88px;
   color-scheme: dark;
 }
 

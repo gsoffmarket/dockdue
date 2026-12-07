@@ -59,7 +59,7 @@ export default async function Landing() {
         </div>
       </section>
 
-      <section id="how" aria-labelledby="how-title" className="scroll-mt-8 border-t border-edge">
+      <section id="how" aria-labelledby="how-title" className="border-t border-edge">
         <div className="mx-auto max-w-[1200px] px-5 py-24 md:px-8">
           <h2 id="how-title" className="heading text-[40px] md:text-[61px]">
             {l.howTitle}

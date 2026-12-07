@@ -78,7 +78,7 @@ export default async function ProofPage() {
         </dl>
       </section>
 
-      <section id="live" className="scroll-mt-8">
+      <section id="live">
         <LiveRun />
       </section>
 

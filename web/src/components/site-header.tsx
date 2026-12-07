@@ -32,29 +32,29 @@ export function SiteHeader() {
   const current = (href: string) => (href === "/proof" || href === "/agent") && pathname.startsWith(href);
 
   return (
-    <header className="relative z-20">
-      <div className="mx-auto flex h-20 max-w-[1200px] items-center justify-between px-5 md:px-8">
-        <Link href="/" className="heading text-[28px] leading-none" aria-label={`${copy.brand.name} home`}>
+    <header className="sticky top-0 z-30 bg-void/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:px-8">
+        <Link href="/" className="heading text-[22px] leading-none" aria-label={`${copy.brand.name} home`}>
           {copy.brand.name}
         </Link>
-        <nav aria-label={copy.nav.primary} className="hidden items-center gap-8 md:flex">
+        <nav aria-label={copy.nav.primary} className="hidden items-center gap-7 md:flex">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} aria-current={current(link.href) ? "page" : undefined} className="text-[15px] text-ash hover:text-quartz aria-[current=page]:text-quartz">
+            <Link key={link.href} href={link.href} aria-current={current(link.href) ? "page" : undefined} className="text-[15px] text-ash transition-colors hover:text-quartz aria-[current=page]:text-quartz">
               {link.label}
             </Link>
           ))}
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-[15px] text-ash hover:text-quartz">
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-[15px] text-ash transition-colors hover:text-quartz">
             {copy.nav.github}
             <span className="sr-only"> {copy.footer.external}</span>
           </a>
-          <Link href="/proof#live" className="btn btn-ghost">
+          <Link href="/proof#live" className="btn btn-solid">
             {copy.nav.run}
           </Link>
         </nav>
         <button
           ref={button}
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-sapphire md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-pewter md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? copy.nav.closeMenu : copy.nav.openMenu}
@@ -66,7 +66,7 @@ export function SiteHeader() {
           </span>
         </button>
       </div>
-      <nav id="mobile-menu" aria-label={copy.nav.primary} hidden={!open} className="border-y border-edge bg-abyss px-5 pb-6 md:hidden">
+      <nav id="mobile-menu" aria-label={copy.nav.primary} hidden={!open} className="border-t border-edge bg-void px-5 pb-6 md:hidden">
         <ul className="flex flex-col">
           {links.map((link) => (
             <li key={link.href} className="border-b border-edge">
