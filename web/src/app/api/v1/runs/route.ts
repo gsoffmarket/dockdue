@@ -1,5 +1,6 @@
 import { after } from "next/server";
 import { clientIp, failure, json, problem } from "@/server/http";
+import { env } from "@/server/env";
 import { claim, finishAbandoned, visitorHash } from "@/server/runs";
 import { runView } from "@/server/view";
 
@@ -16,7 +17,7 @@ const refusals = {
 export async function POST(request: Request) {
   after(() => finishAbandoned().catch(() => undefined));
   try {
-    const run = await claim(visitorHash(clientIp(request)));
+    const run = await claim(visitorHash(env().VISITOR_HASH_SECRET, clientIp(request), new Date()));
     if (typeof run === "string") {
       const [status, title, detail] = refusals[run];
       return problem(status, run, title, detail, status === 429 || status === 409 ? { "retry-after": "60" } : {});

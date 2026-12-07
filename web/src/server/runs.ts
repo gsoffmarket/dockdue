@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHmac } from "node:crypto";
 import { erc20Abi, type Hex } from "viem";
 import { aevum, core, deployment, tusd8Domain, TUSD8 } from "@/lib/aevum";
 import { controlledPolicy } from "@/lib/terms";
@@ -62,8 +62,11 @@ export function operator(): Operator {
   return cachedOperator;
 }
 
-export function visitorHash(ip: string, now = new Date()): string {
-  return createHash("sha256").update(`${now.toISOString().slice(0, 10)}:${ip}`).digest("hex");
+/// visitorHash identifies a visitor for the daily limit without storing their IP. It is keyed with a
+/// server secret because a plain hash of an IPv4 address can be reversed by trying all 2^32 of them,
+/// and it includes the UTC date so the same visitor cannot be linked across days.
+export function visitorHash(secret: string, ip: string, now: Date): string {
+  return createHmac("sha256", secret).update(`${now.toISOString().slice(0, 10)}:${ip}`).digest("hex");
 }
 
 async function recordStep(runId: string, step: StepName, s: Step) {

@@ -14,6 +14,7 @@ const schema = z.object({
   AGENT_PRIVATE_KEY: privateKey,
   RELAYER_PRIVATE_KEY: privateKey,
   RESOLVER_PRIVATE_KEY: privateKey,
+  VISITOR_HASH_SECRET: z.string().min(32, "must be at least 32 characters; generate one with `openssl rand -hex 32`"),
   LIVE_RUNS_PER_DAY: z.coerce.number().int().min(0).max(500).default(40),
   LIVE_RUNS_PER_VISITOR_PER_DAY: z.coerce.number().int().min(0).max(50).default(3),
   POOL_SIZE: z.coerce.number().int().min(1).max(5).default(2),
