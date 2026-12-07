@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/31337/
+.env
+.env.*
+!.env.example
+*.keystore
+.vercel
+coverage/
+*.log
+.DS_Store
