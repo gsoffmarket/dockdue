@@ -34,7 +34,7 @@ export function HeroScenes() {
 
   return (
     <div>
-      <div role="tablist" aria-label={sc.label} onKeyDown={onKey} className="inline-flex rounded-full border border-edge bg-void/60 p-1">
+      <div role="tablist" aria-label={sc.label} onKeyDown={onKey} className="glass inline-flex rounded-full p-1">
         {sc.tabs.map((tab, i) => (
           <button
             key={tab.name}
@@ -48,7 +48,7 @@ export function HeroScenes() {
             aria-controls="scene-panel"
             tabIndex={i === selected ? 0 : -1}
             onClick={() => setSelected(i)}
-            className="min-h-11 rounded-full px-4 text-[14px] font-medium text-ash transition-colors hover:text-quartz aria-selected:bg-cobalt aria-selected:text-quartz sm:px-5"
+            className="min-h-11 rounded-full px-4 text-[14px] font-medium text-ash transition-colors hover:text-quartz aria-selected:bg-white/10 aria-selected:text-quartz aria-selected:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_2px_10px_rgb(0_0_0/0.35)] sm:px-5"
           >
             {tab.name}
           </button>
@@ -56,7 +56,12 @@ export function HeroScenes() {
       </div>
       <p className="muted mt-3 text-[13px]">{sc.note}</p>
 
-      <div id="scene-panel" role="tabpanel" aria-labelledby={`scene-tab-${selected}`} className="mt-6 grid grid-cols-12">
+      <div id="scene-panel" role="tabpanel" aria-labelledby={`scene-tab-${selected}`} className="relative isolate mt-6 grid grid-cols-12">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-[-10%] inset-y-[5%] -z-10"
+          style={{ background: "radial-gradient(45% 50% at 35% 40%, rgb(98 95 255 / 0.38), transparent 70%), radial-gradient(35% 40% at 75% 75%, rgb(255 125 218 / 0.26), transparent 70%)" }}
+        />
         <Panel file={sc.files.terms} lines={sc.terms} className="col-span-12 sm:col-span-7 sm:col-start-1 sm:row-start-1" />
         <Panel file={sc.files.times} lines={scene.times} className="col-span-12 -mt-3 sm:col-span-7 sm:col-start-6 sm:row-start-1 sm:mt-24" />
         <Panel file={sc.files.call} lines={scene.call} className="col-span-12 -mt-3 sm:col-span-10 sm:col-start-2 sm:mt-4" />
@@ -73,8 +78,8 @@ export function HeroScenes() {
 
 function Panel({ file, lines, className }: { file: string; lines: readonly Line[]; className: string }) {
   return (
-    <figure className={`relative overflow-hidden rounded-card border border-inkline bg-deep shadow-float ${className}`}>
-      <figcaption className="border-b border-inkline px-4 py-2.5 text-[13px] text-ash">{file}</figcaption>
+    <figure className={`card overflow-hidden [--shadow-card:var(--shadow-float)] ${className}`}>
+      <figcaption className="border-b border-seam px-4 py-2.5 text-[13px] text-ash">{file}</figcaption>
       <pre className="overflow-x-auto p-4 font-mono text-[12.5px] leading-[1.7]">
         <code>
           {lines.map((line, n) => (

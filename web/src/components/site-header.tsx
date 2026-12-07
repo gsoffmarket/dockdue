@@ -33,7 +33,7 @@ export function SiteHeader() {
   const current = (href: string) => (href === "/proof" || href === "/agent") && pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-30 bg-void/90 backdrop-blur-md">
+    <header className="glass-bar sticky top-0 z-30">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 md:px-8">
         <Link href="/" className="heading flex items-center gap-2.5 text-[22px] leading-none" aria-label={`${copy.brand.name} home`}>
           <LogoMark />
@@ -68,16 +68,16 @@ export function SiteHeader() {
           </span>
         </button>
       </div>
-      <nav id="mobile-menu" aria-label={copy.nav.primary} hidden={!open} className="border-t border-edge bg-void px-5 pb-6 md:hidden">
+      <nav id="mobile-menu" aria-label={copy.nav.primary} hidden={!open} className="border-t border-seam px-5 pb-6 md:hidden">
         <ul className="flex flex-col">
           {links.map((link) => (
-            <li key={link.href} className="border-b border-edge">
+            <li key={link.href} className="border-b border-seam">
               <Link href={link.href} onClick={() => setOpen(false)} aria-current={current(link.href) ? "page" : undefined} className="flex min-h-14 items-center text-[17px] aria-[current=page]:underline">
                 {link.label}
               </Link>
             </li>
           ))}
-          <li className="border-b border-edge">
+          <li className="border-b border-seam">
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="flex min-h-14 items-center text-[17px]">
               {copy.nav.github}
               <span className="sr-only"> {copy.footer.external}</span>

@@ -67,7 +67,7 @@ function Timeline({ stop }: { stop: Stop }) {
       <p className="body mt-3 max-w-[520px] text-[15px]">{s.timelineNote}</p>
       <ol className="card mt-8 px-6">
         {stop.facts.map((at, slot) => (
-          <li key={s.slots[slot]} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-inkline last:border-b-0 py-4 text-[15px]">
+          <li key={s.slots[slot]} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-seam last:border-b-0 py-4 text-[15px]">
             <StatusMark tone={at ? "paid" : "neutral"} label={s.slots[slot]} />
             <span className={at ? "font-mono text-[13px]" : "muted text-[14px]"}>{at ? utc(at) : s.notSigned}</span>
           </li>
@@ -112,7 +112,7 @@ function Terms({ stop }: { stop: Stop }) {
       <p className="body mt-3 max-w-[520px] text-[15px]">{s.termsNote}</p>
       <dl className="card mt-8 px-6">
         {rows.map(([label, value]) => (
-          <div key={label} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-inkline last:border-b-0 py-3.5 text-[15px]">
+          <div key={label} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-seam last:border-b-0 py-3.5 text-[15px]">
             <dt className="muted">{label}</dt>
             <dd className="tabular">{value}</dd>
           </div>
@@ -166,7 +166,7 @@ function Transactions({ steps }: { steps?: StopTransaction[] }) {
       {steps ? (
         <ol className="card mt-8 px-6">
           {steps.map((step) => (
-            <li key={step.hash} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-inkline last:border-b-0 py-3.5 text-[15px]">
+            <li key={step.hash} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-seam last:border-b-0 py-3.5 text-[15px]">
               <span>{s.steps[step.step] ?? step.step}</span>
               <span className="flex items-baseline gap-4">
                 <span className="muted text-[13px] tabular">{seconds(step.confirmMs)}</span>
