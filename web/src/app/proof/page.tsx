@@ -38,7 +38,7 @@ export default async function ProofPage() {
         <h1 className="display text-[56px] md:text-[96px]">{p.title}</h1>
         <p className="body mt-6 max-w-[560px] text-[17px] leading-relaxed">{p.intro}</p>
 
-        <dl className="mt-14 grid border-t border-char sm:grid-cols-2 lg:grid-cols-5">
+        <dl className="mt-14 grid border-t border-edge sm:grid-cols-2 lg:grid-cols-5">
           <Fact label={p.facts.chain}>
             <span className="tabular">Aevum testnet · 44005</span>
           </Fact>
@@ -87,9 +87,9 @@ export default async function ProofPage() {
           {p.staged}
         </h2>
         <p className="body mt-3 max-w-[560px] text-[15px]">{p.stagedIntro}</p>
-        <ul className="mt-10 border-t border-char">
+        <ul className="mt-10 border-t border-edge">
           {stagedRuns.map((run) => (
-            <li key={run.agreementId} className="grid gap-4 border-b border-char py-6 md:grid-cols-12">
+            <li key={run.agreementId} className="grid gap-4 border-b border-edge py-6 md:grid-cols-12">
               <div className="md:col-span-3">
                 <StatusMark {...scenarioMark(run.scenario)} />
                 <Link href={`/stops/${run.agreementId}`} className="link mt-2 block font-mono text-[13px]">
@@ -98,12 +98,12 @@ export default async function ProofPage() {
               </div>
               <p className="body text-[15px] leading-relaxed md:col-span-5">
                 {copy.scenarioNote[run.scenario]}
-                {run.simulation && <span className="mt-2 block font-mono text-[12px] text-bone/60">Simulation: {run.simulation.result}</span>}
+                {run.simulation && <span className="mt-2 block font-mono text-[12px] text-ash">Simulation: {run.simulation.result}</span>}
               </p>
               <ul className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[12px] md:col-span-4 md:justify-end">
                 {run.steps.map((s) => (
                   <li key={s.hash}>
-                    <a href={explorer.tx(s.hash)} target="_blank" rel="noreferrer" className="link text-bone/70">
+                    <a href={explorer.tx(s.hash)} target="_blank" rel="noreferrer" className="link text-ash">
                       {s.step}
                       <span className="sr-only"> transaction {copy.footer.external}</span>
                     </a>
@@ -131,7 +131,7 @@ export default async function ProofPage() {
           </h2>
           <p className="body mt-3 text-[15px]">{m.sample(confirmMs.length)}</p>
         </div>
-        <dl className="grid grid-cols-2 border-t border-char lg:col-span-8">
+        <dl className="grid grid-cols-2 border-t border-edge lg:col-span-8">
           <Fact label={m.transactions}>
             <span className="text-[28px] tabular">{confirmMs.length}</span>
           </Fact>
@@ -154,9 +154,9 @@ export default async function ProofPage() {
         <h2 id="observed" className="heading text-[36px] md:text-[47px]">
           {p.observed}
         </h2>
-        <ul className="mt-10 border-t border-char">
+        <ul className="mt-10 border-t border-edge">
           {p.observedRows.map((row) => (
-            <li key={row.claim} className="grid gap-2 border-b border-char py-5 md:grid-cols-12 md:gap-6">
+            <li key={row.claim} className="grid gap-2 border-b border-edge py-5 md:grid-cols-12 md:gap-6">
               <span className="md:col-span-3">
                 <StatusMark tone={row.observed ? "paid" : "neutral"} label={row.observed ? "Observed" : "Not observed"} />
               </span>
@@ -165,11 +165,11 @@ export default async function ProofPage() {
             </li>
           ))}
         </ul>
-        <div className="mt-10 max-w-[720px] border-l border-bone/30 pl-6">
+        <div className="mt-10 max-w-[720px] border-l border-sapphire pl-6">
           <p className="text-[15px]">{p.keysLabel}</p>
           <p className="body mt-2 text-[15px] leading-relaxed">{p.keysNote}</p>
           {deployment.roles && (
-            <ul className="mt-4 grid gap-x-8 gap-y-1 font-mono text-[12px] text-bone/70 sm:grid-cols-2">
+            <ul className="mt-4 grid gap-x-8 gap-y-1 font-mono text-[12px] text-ash sm:grid-cols-2">
               {Object.entries(deployment.roles).map(([role, address]) => (
                 <li key={role}>
                   {role.padEnd(9, " ")} {shortHex(address)}
@@ -185,7 +185,7 @@ export default async function ProofPage() {
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="border-b border-char py-5 pr-6">
+    <div className="border-b border-edge py-5 pr-6">
       <dt className="label">{label}</dt>
       <dd className="mt-2 text-[15px]">{children}</dd>
     </div>

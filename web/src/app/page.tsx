@@ -38,20 +38,20 @@ export default async function Landing() {
               style={{ background: "radial-gradient(circle at 30% 30%, #feed7a 0%, #ff8400 45%, #df91f7 80%, transparent 100%)" }}
             />
             <div className="relative">
-              {hero ? <Receipt row={hero} caption={l.heroCaption} /> : <p className="card-bone p-9 text-[17px]">{l.heroEmpty}</p>}
+              {hero ? <Receipt row={hero} caption={l.heroCaption} /> : <p className="card p-9 text-[17px]">{l.heroEmpty}</p>}
             </div>
           </div>
         </section>
       </div>
 
-      <section aria-labelledby="problem" className="border-t border-char">
+      <section aria-labelledby="problem" className="border-t border-edge">
         <div className="mx-auto max-w-[1200px] px-5 py-24 md:px-8 md:py-32">
           <h2 id="problem" className="display text-[64px] sm:text-[96px] lg:text-[125px]">
             {l.problemFigure}
           </h2>
           <p className="body mt-8 max-w-[560px] text-[19px] leading-relaxed">
             {l.problemBody}{" "}
-            <a href={ATRI_URL} target="_blank" rel="noreferrer" className="link text-bone">
+            <a href={ATRI_URL} target="_blank" rel="noreferrer" className="link text-quartz">
               {l.problemSource}
               <span className="sr-only"> {copy.footer.external}</span>
             </a>
@@ -59,15 +59,15 @@ export default async function Landing() {
         </div>
       </section>
 
-      <section id="how" aria-labelledby="how-title" className="scroll-mt-8 border-t border-char">
+      <section id="how" aria-labelledby="how-title" className="scroll-mt-8 border-t border-edge">
         <div className="mx-auto max-w-[1200px] px-5 py-24 md:px-8">
           <h2 id="how-title" className="heading text-[40px] md:text-[61px]">
             {l.howTitle}
           </h2>
-          <ol className="mt-16 grid gap-px overflow-hidden rounded-card border border-char bg-char sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-16 grid gap-px overflow-hidden rounded-card border border-edge bg-edge sm:grid-cols-2 lg:grid-cols-4">
             {l.steps.map(([title, text], i) => (
-              <li key={title} className="bg-obsidian p-8">
-                <span className="display block text-[80px] text-bone/90 tabular" aria-hidden>
+              <li key={title} className="bg-abyss p-8">
+                <span className="display block text-[80px] text-mist tabular" aria-hidden>
                   {i + 1}
                 </span>
                 <h3 className="mt-8 text-[21px] leading-tight">{title}</h3>
@@ -78,12 +78,12 @@ export default async function Landing() {
         </div>
       </section>
 
-      <section aria-labelledby="agent-title" className="border-t border-char">
+      <section aria-labelledby="agent-title" className="border-t border-edge">
         <div className="mx-auto max-w-[1200px] px-5 py-24 md:px-8">
           <h2 id="agent-title" className="heading max-w-[16ch] text-[40px] md:text-[61px]">
             {l.agentTitle}
           </h2>
-          <div className="mt-16 grid border-t border-bone/30 md:grid-cols-2">
+          <div className="mt-16 grid border-t border-sapphire md:grid-cols-2">
             <div className="pt-6 md:pr-12">
               <h3 className="label">{l.agentCan}</h3>
               <ul className="mt-6 space-y-5 text-[21px] leading-snug">
@@ -92,9 +92,9 @@ export default async function Landing() {
                 ))}
               </ul>
             </div>
-            <div className="mt-12 border-t border-bone/30 pt-6 md:mt-0 md:border-l md:border-t-0 md:border-l-char md:pl-12">
+            <div className="mt-12 border-t border-sapphire pt-6 md:mt-0 md:border-l md:border-t-0 md:border-l-edge md:pl-12">
               <h3 className="label">{l.agentCannot}</h3>
-              <ul className="mt-6 space-y-5 text-[21px] leading-snug text-bone/80">
+              <ul className="mt-6 space-y-5 text-[21px] leading-snug text-mist">
                 {l.cannot.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
@@ -104,7 +104,7 @@ export default async function Landing() {
         </div>
       </section>
 
-      <section aria-labelledby="proof-title" className="border-t border-char">
+      <section aria-labelledby="proof-title" className="border-t border-edge">
         <div className="mx-auto max-w-[1200px] px-5 py-24 md:px-8">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <h2 id="proof-title" className="heading max-w-[14ch] text-[40px] md:text-[61px]">
@@ -121,7 +121,7 @@ export default async function Landing() {
         </div>
       </section>
 
-      <section aria-labelledby="close-title" className="border-t border-char">
+      <section aria-labelledby="close-title" className="border-t border-edge">
         <div className="mx-auto max-w-[1200px] px-5 py-28 text-center md:px-8">
           <h2 id="close-title" className="display mx-auto max-w-[14ch] text-[48px] md:text-[80px]">
             {l.closeTitle}

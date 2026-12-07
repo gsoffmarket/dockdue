@@ -15,7 +15,7 @@ export function SettlementsTable({ rows }: { rows: SettlementRow[] }) {
     <div className="relative overflow-x-auto">
       <table className="w-full min-w-[760px] border-collapse text-left text-[15px]">
         <thead>
-          <tr className="border-b border-char">
+          <tr className="border-b border-edge">
             {[t.stop, t.scenario, t.reserved, t.paid, t.returned, t.confirmedIn, t.transaction].map((h, i) => (
               <th key={h} scope="col" className={`label py-3 font-normal ${i >= 2 && i <= 5 ? "text-right" : ""} ${i > 0 ? "pl-6" : ""}`}>
                 {h}
@@ -27,7 +27,7 @@ export function SettlementsTable({ rows }: { rows: SettlementRow[] }) {
           {rows.map((row) => {
             const mark = scenarioMark(row.scenario);
             return (
-              <tr key={`${row.agreementId}-${row.scenario}`} className="border-b border-char">
+              <tr key={`${row.agreementId}-${row.scenario}`} className="border-b border-edge">
                 <td className="py-4">
                   <Link href={`/stops/${row.agreementId}`} className="link font-mono text-[13px]">
                     {shortHex(row.agreementId)}

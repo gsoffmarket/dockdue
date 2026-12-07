@@ -68,9 +68,9 @@ export default async function AgentPage() {
         <h2 id="limits" className="heading max-w-[18ch] text-[36px] md:text-[47px]">
           {a.limitsTitle}
         </h2>
-        <ol className="mt-10 border-t border-char">
+        <ol className="mt-10 border-t border-edge">
           {a.limits.map(([name, rule]) => (
-            <li key={name} className="grid gap-2 border-b border-char py-5 md:grid-cols-12 md:gap-6">
+            <li key={name} className="grid gap-2 border-b border-edge py-5 md:grid-cols-12 md:gap-6">
               <span className="text-[17px] md:col-span-3">{name}</span>
               <span className="body text-[15px] leading-relaxed md:col-span-9">{rule}</span>
             </li>
@@ -89,9 +89,9 @@ function grantMark(grant: { revoked: boolean; validUntil: bigint }, chainTime: b
 
 function Rows({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
-    <dl className="mt-8 border-t border-char">
+    <dl className="mt-8 border-t border-edge">
       {rows.map(([label, value]) => (
-        <div key={label} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-char py-3.5 text-[15px]">
+        <div key={label} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-edge py-3.5 text-[15px]">
           <dt className="muted">{label}</dt>
           <dd className="tabular">{value}</dd>
         </div>

@@ -4,13 +4,8 @@ export type Tone = "paid" | "waiting" | "held" | "neutral";
 
 /// StatusMark pairs every state with a word and a shape, so colour is never the only signal:
 /// filled dot for paid, ring for waiting, square for held.
-export function StatusMark({ tone, label, onBone = false }: { tone: Tone; label: string; onBone?: boolean }) {
-  const color = {
-    paid: onBone ? "text-paid-ink" : "text-paid",
-    waiting: onBone ? "text-waiting-ink" : "text-waiting",
-    held: onBone ? "text-held-ink" : "text-held",
-    neutral: onBone ? "text-obsidian/60" : "text-bone/60",
-  }[tone];
+export function StatusMark({ tone, label }: { tone: Tone; label: string }) {
+  const color = { paid: "text-paid", waiting: "text-waiting", held: "text-held", neutral: "text-ash" }[tone];
   const shape = {
     paid: "rounded-full bg-current",
     waiting: "rounded-full border-[1.5px] border-current",
