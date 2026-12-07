@@ -57,7 +57,7 @@ export default async function Landing() {
           <p className="muted enter mt-6 text-[13px]" style={delay(540)}>
             {copy.brand.testnet}
           </p>
-          <div className="mt-16 w-full max-w-[640px] text-left md:mt-20">
+          <div className="mt-16 w-full max-w-[1080px] text-left md:mt-20">
             <DetentionMeter />
           </div>
         </section>

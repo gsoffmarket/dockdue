@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { copy } from "@/copy";
 import { Anchor, formatMicros, payout, Rounding, type Policy } from "@/lib/detention";
-import { StatusMark } from "./status-mark";
 
-/// DetentionMeter plays one example stop in about eight seconds: the truck checks in, free time runs
-/// down, the detention clock runs up while the amount owed grows, both sides sign the departure, and the
-/// reserve splits between carrier and broker. It plays once on load and rests on the receipt; reduced
-/// motion shows the receipt at once. The amounts come from the same payout function the contract mirrors,
-/// so the example cannot drift from the real formula.
+/// DetentionMeter plays one example stop in about eight seconds, laid out as a product window: the dial
+/// and clock, the signed events as they happen, and the reserve splitting into a receipt. It plays the
+/// first time it is mostly on screen, since a scene that runs on load finishes before a visitor scrolls to
+/// it, then rests on the receipt; reduced motion shows the receipt at once. The amounts come from the same
+/// payout function the contract mirrors, so the example cannot drift from the real formula.
 
 const m = copy.landing.meter;
 
@@ -59,72 +58,110 @@ export function meterAt(ms: number): { beat: Beat; dwellSeconds: number; owedMic
 }
 
 export function DetentionMeter() {
+  const window_ = useRef<HTMLElement>(null);
   const [ms, setMs] = useState(0);
   const [play, setPlay] = useState(0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const node = window_.current;
+    if (!node) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setMs(SETTLED_MS);
       return;
     }
     let frame = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const elapsed = now - start;
-      setMs(elapsed);
-      if (elapsed < SETTLED_MS) frame = requestAnimationFrame(tick);
+    const run = () => {
+      const start = performance.now();
+      const tick = (now: number) => {
+        const elapsed = now - start;
+        setMs(elapsed);
+        if (elapsed < SETTLED_MS) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
     };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    if (play > 0) {
+      run();
+      return () => cancelAnimationFrame(frame);
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        run();
+      },
+      { threshold: 0.45 },
+    );
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [play]);
 
   const { beat, dwellSeconds, owedMicros } = meterAt(ms);
   const free = examplePolicy.freeSeconds;
-  const clockSeconds = beat === "arriving" || beat === "free" ? free - dwellSeconds : dwellSeconds - free;
+  const running = beat === "detention" || beat === "departed";
   const settled = beat === "settled";
-  const owed = formatMicros(owedMicros, 2);
-  const returned = formatMicros(examplePolicy.maxPayoutMicros - owedMicros, 2);
+  const clockSeconds = beat === "arriving" || beat === "free" ? free - dwellSeconds : dwellSeconds - free;
   const paidShare = Number((owedMicros * 1000n) / examplePolicy.maxPayoutMicros) / 10;
+  const events = [
+    { done: ms >= ARRIVED_MS, label: m.arrived, at: timeOfDay(0), note: m.bothSigned },
+    { done: ms >= FREE_ENDS_MS, label: m.freeEnds, at: timeOfDay(free), note: m.rateNote },
+    { done: ms >= DEPARTED_MS, label: m.departed, at: timeOfDay(DWELL_SECONDS), note: m.bothSigned },
+    { done: settled, label: m.settledBy, at: m.minutesLater, prose: true, note: m.noInvoice },
+  ];
 
   return (
-    <figure className="card-highlight enter-settle p-6 md:p-8" style={{ "--d": "200ms" } as React.CSSProperties}>
+    <figure ref={window_} className="card-highlight enter-settle overflow-hidden" style={{ "--d": "200ms" } as React.CSSProperties}>
       <figcaption className="sr-only">{m.summary}</figcaption>
-      <div className="flex min-h-11 items-center justify-between gap-4">
-        <p aria-hidden className="label">{m.label}</p>
-        <button type="button" onClick={() => setPlay((n) => n + 1)} disabled={!settled} className="nav-link text-[14px] text-ash transition-colors hover:text-quartz disabled:invisible">
+      <div className="flex h-12 items-center justify-between gap-4 border-b border-seam px-5">
+        <span aria-hidden className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+        </span>
+        <p aria-hidden className="text-[13px] text-ash">{m.label}</p>
+        <button type="button" onClick={() => setPlay((n) => n + 1)} disabled={!settled} className="nav-link min-h-11 text-[13px] text-ash transition-colors hover:text-quartz disabled:invisible">
           {m.replay}
         </button>
       </div>
-      <div aria-hidden>
 
-        <div className="mt-4 flex items-center gap-6">
+      <div aria-hidden className="grid md:grid-cols-2 lg:grid-cols-[1.15fr_1fr_1fr]">
+        <div className="flex flex-col items-center justify-center px-6 py-10">
           <Dial dwellSeconds={dwellSeconds} />
-          <div>
-            <p className="text-[14px] text-ash">{beat === "arriving" || beat === "free" ? m.free : settled ? m.waited : m.detention}</p>
-            <p className="display mt-1 text-[40px] tabular sm:text-[48px]">{hms(settled ? dwellSeconds - free : clockSeconds)}</p>
-          </div>
+          <p className="mt-5 text-[14px] text-ash">{running ? m.detention : settled ? m.waited : m.free}</p>
+          <p className="display mt-1 text-[52px] tabular">{hms(clockSeconds)}</p>
         </div>
 
-        <div className="mt-6 flex items-baseline justify-between border-t border-line pt-5">
-          <p className="text-[15px] text-mist">{settled ? m.paid : m.owed}</p>
-          <p className="heading text-[28px] text-money tabular">
-            {owed} <span className="text-[15px] text-ash">tUSD8</span>
-          </p>
-        </div>
-
-        <ol className="mt-5 space-y-2.5 text-[14px]">
-          <Event done={ms >= ARRIVED_MS} label={`${m.arrived} ${timeOfDay(0)}`} note={m.bothSigned} />
-          <Event done={ms >= DEPARTED_MS} label={`${m.departed} ${timeOfDay(DWELL_SECONDS)}`} note={m.bothSigned} />
-          <Event done={settled} label={m.settledBy} note={m.noInvoice} />
+        <ol className="relative border-t border-seam px-6 py-8 md:border-l md:border-t-0">
+          {events.map((event, i) => (
+            <li key={event.label} className="relative pb-6 pl-7 last:pb-0">
+              {i < events.length - 1 && <span className={`absolute left-[4px] top-4 h-full w-px transition-colors duration-500 ${events[i + 1].done ? "bg-money" : "bg-white/12"}`} />}
+              <span className={`absolute left-0 top-[6px] h-[9px] w-[9px] rounded-full transition-colors duration-300 ${event.done ? "bg-money" : "border-[1.5px] border-white/25"}`} />
+              <p className="flex items-baseline justify-between gap-3 text-[15px]">
+                <span className={`transition-colors duration-300 ${event.done ? "text-quartz" : "text-pewter"}`}>{event.label}</span>
+                <span className={`text-ash tabular ${"prose" in event ? "text-[13px]" : "font-mono text-[12.5px]"}`}>{event.at}</span>
+              </p>
+              <p className="mt-0.5 text-[13px] text-ash">{event.note}</p>
+            </li>
+          ))}
         </ol>
 
-        <div className="mt-6">
-          <div className="flex h-2.5 overflow-hidden rounded-full bg-white/10">
-            <div className="h-full bg-money transition-[width] duration-700 ease-[var(--ease-enter)]" style={{ width: settled ? `${paidShare}%` : "0%" }} />
-          </div>
-          <div className="mt-2.5 flex justify-between text-[13px] text-ash tabular">
-            <span>{settled ? `${owed} ${m.toCarrier}` : m.reserved}</span>
-            <span>{settled ? `${returned} ${m.toBroker}` : `${formatMicros(examplePolicy.maxPayoutMicros, 2)} tUSD8`}</span>
+        <div className="flex flex-col border-t border-seam px-6 py-8 md:col-span-2 lg:col-span-1 lg:border-l lg:border-t-0">
+          <p className="text-[14px] text-ash">{settled ? m.paid : m.owed}</p>
+          <p className="display mt-2 text-[48px] text-money tabular">
+            {formatMicros(owedMicros, 2)}
+            <span className="ml-2 align-middle text-[15px] font-normal tracking-normal text-ash">tUSD8</span>
+          </p>
+          <div className="mt-auto pt-8">
+            <div className="flex h-3 overflow-hidden rounded-full bg-white/8">
+              <div className="h-full rounded-full bg-money transition-[width] duration-700 ease-[var(--ease-enter)]" style={{ width: settled ? `${paidShare}%` : "0%" }} />
+            </div>
+            <dl className="mt-4 space-y-2 text-[14px] tabular">
+              <Split label={m.reserved} value={examplePolicy.maxPayoutMicros} />
+              <Split label={m.toCarrier} value={settled ? owedMicros : null} mark="bg-money" />
+              <Split label={m.toBroker} value={settled ? examplePolicy.maxPayoutMicros - owedMicros : null} mark="bg-white/25" />
+            </dl>
           </div>
         </div>
       </div>
@@ -132,30 +169,37 @@ export function DetentionMeter() {
   );
 }
 
-/// Dial echoes the logo: a half dial whose first half is free time and second half is detention, with
-/// one needle at the time the truck has spent at the dock.
-function Dial({ dwellSeconds }: { dwellSeconds: number }) {
-  const turn = Math.min(1, dwellSeconds / DIAL_SECONDS);
-  const angle = Math.PI * (1 - turn);
-  const tipX = 50 + 34 * Math.cos(angle);
-  const tipY = 50 - 34 * Math.sin(angle);
-  const detention = Math.max(0, turn - 0.5);
+function Split({ label, value, mark }: { label: string; value: bigint | null; mark?: string }) {
   return (
-    <svg viewBox="0 0 100 56" className="w-[112px] shrink-0 sm:w-[132px]">
-      <path d="M10 50A40 40 0 0 1 90 50" fill="none" stroke="rgb(255 255 255 / 0.12)" strokeWidth="7" strokeLinecap="round" />
-      <path d="M50 10A40 40 0 0 1 90 50" fill="none" stroke="var(--color-money)" strokeWidth="7" strokeLinecap="round" pathLength={1} strokeDasharray={`${detention * 2} 1`} opacity={detention > 0 ? 1 : 0} />
-      <line x1="50" y1="50" x2={tipX} y2={tipY} stroke="var(--color-quartz)" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="50" cy="50" r="5" fill="var(--color-quartz)" />
-    </svg>
+    <div className="flex items-center justify-between gap-3">
+      <dt className="flex items-center gap-2 text-ash">
+        {mark && <span className={`h-2 w-2 rounded-full ${mark}`} />}
+        {label}
+      </dt>
+      <dd className="text-mist">{value === null ? "-" : formatMicros(value, 2)}</dd>
+    </div>
   );
 }
 
-function Event({ done, label, note }: { done: boolean; label: string; note: string }) {
+/// Dial is the logo's half dial at instrument size: hour ticks across four hours, the first two free and
+/// dim, detention filling in the accent, and the logo's lilac needle and pivot.
+function Dial({ dwellSeconds }: { dwellSeconds: number }) {
+  const turn = Math.min(1, dwellSeconds / DIAL_SECONDS);
+  const point = (t: number, r: number) => [100 - r * Math.cos(Math.PI * t), 100 - r * Math.sin(Math.PI * t)] as const;
+  const [tipX, tipY] = point(turn, 62);
+  const detention = Math.max(0, turn - 0.5) * 2;
   return (
-    <li className={`flex flex-wrap items-center justify-between gap-x-4 transition-opacity duration-300 ${done ? "opacity-100" : "opacity-35"}`}>
-      <StatusMark tone={done ? "paid" : "neutral"} label={label} />
-      <span className="text-ash">{note}</span>
-    </li>
+    <svg viewBox="0 0 200 112" className="w-[220px] max-w-full">
+      <path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="rgb(255 255 255 / 0.08)" strokeWidth="10" strokeLinecap="round" />
+      <path d="M100 20A80 80 0 0 1 180 100" fill="none" stroke="var(--color-money)" strokeWidth="10" strokeLinecap="round" pathLength={1} strokeDasharray={`${detention} 1`} opacity={detention > 0 ? 1 : 0} />
+      {[0, 0.25, 0.5, 0.75, 1].map((t) => {
+        const [x1, y1] = point(t, 66);
+        const [x2, y2] = point(t, 72);
+        return <line key={t} x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgb(255 255 255 / 0.35)" strokeWidth="1.5" strokeLinecap="round" />;
+      })}
+      <line x1="100" y1="100" x2={tipX} y2={tipY} stroke="var(--color-lilac)" strokeWidth="6" strokeLinecap="round" />
+      <circle cx="100" cy="100" r="7" fill="var(--color-lilac)" />
+    </svg>
   );
 }
 
