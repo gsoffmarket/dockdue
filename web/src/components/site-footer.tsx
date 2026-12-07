@@ -28,10 +28,10 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="mt-32 border-t border-edge">
+    <footer className="mt-20 border-t border-edge bg-void">
       <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-x-6 gap-y-10 px-5 py-14 md:px-8 lg:grid-cols-[2fr_1fr_1fr]">
         <div className="col-span-2 max-w-sm lg:col-span-1">
-          <p className="heading text-[36px]">{copy.brand.name}</p>
+          <p className="heading text-[28px]">{copy.brand.name}</p>
           <p className="body mt-4 text-[15px] leading-relaxed">{copy.brand.description}</p>
         </div>
         {groups.map((group) => (
@@ -41,13 +41,13 @@ export function SiteFooter() {
               {group.links.map((link) => (
                 <li key={link.label}>
                   {"external" in link ? (
-                    <a href={link.href} target="_blank" rel="noreferrer" className="link inline-flex min-h-6 items-center gap-1">
+                    <a href={link.href} target="_blank" rel="noreferrer" className="inline-flex min-h-6 items-center gap-1 text-ash transition-colors hover:text-quartz">
                       {link.label}
                       <span aria-hidden>↗</span>
                       <span className="sr-only">{f.external}</span>
                     </a>
                   ) : (
-                    <Link href={link.href} className="link inline-flex min-h-6 items-center">
+                    <Link href={link.href} className="inline-flex min-h-6 items-center text-ash transition-colors hover:text-quartz">
                       {link.label}
                     </Link>
                   )}
@@ -57,7 +57,7 @@ export function SiteFooter() {
           </div>
         ))}
       </div>
-      <div className="border-t border-edge">
+      <div className="border-t border-inkline">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-3 px-5 py-6 text-[14px] md:flex-row md:items-center md:justify-between md:px-8">
           <p className="muted">
             {f.scope} {copy.brand.testnet}
