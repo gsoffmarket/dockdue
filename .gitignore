@@ -12,3 +12,4 @@ contracts/broadcast/*/31337/
 coverage/
 *.log
 .DS_Store
+web/next-env.d.ts
