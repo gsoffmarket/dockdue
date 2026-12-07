@@ -1,69 +1,76 @@
 @import "tailwindcss";
 
-/* DockDue on the Clyde design system: near-black canvas, bone text, one soft serif for display sizes,
-   a grotesk below 36px, hairlines instead of shadows, pills for every control.
+/* DockDue on the Aurora system: a midnight canvas, navy panels with heavy black shadows, a geometric sans
+   for display sizes, pills for every control, and two soft aurora glows reserved for section backgrounds.
    Departures from the source system, each deliberate:
-   - Fonts: Recoleta and Oldschool Grotesk are commercial, so Fraunces (SOFT axis, OFL) and Geist (OFL)
-     stand in. Geist Mono is added for hashes and addresses, which the source system never shows.
-   - Status colours: the source is achromatic, but money states must be told apart. Three muted hues
-     are added, always paired with a word and a shape, never used as fills or for decoration. */
+   - Links use frosted lilac, not signal blue: #2862d7 on the abyss canvas is under 4.5:1, so it fails
+     WCAG AA for body-size text.
+   - Status colours: the source has none, but money states must be told apart. Three muted hues are
+     added, always paired with a word and a shape, never used as fills or for decoration. */
 
 @theme {
-  --color-obsidian: #000000;
-  --color-char: #1a1a1a;
-  --color-graphite: #2a2a2a;
-  --color-slate: #7d7d7d;
-  --color-bone: #f6f6f4;
-  --color-paper: #ffffff;
+  --color-void: #0b0c0e;
+  --color-abyss: #0e111b;
+  --color-deep: #0d172b;
+  --color-cobalt: #12244f;
+
+  --color-quartz: #ffffff;
+  --color-mist: #c7c9d1;
+  --color-ash: #abaebb;
+  --color-steel: #8798c1;
+  --color-pewter: #777a88;
+  --color-slate: #3c3f44;
+
+  --color-lilac: #85a6e9;
+  --color-pulse: #305fbd;
+  --color-aurora: #625fff;
+  --color-rose: #ff7dda;
+  --color-sky: #28b6ff;
+
+  --color-edge: #172540;
+  --color-inkline: #151e32;
+  --color-sapphire: #24375a;
 
   --color-paid: #8fd6a8;
   --color-waiting: #f1c879;
   --color-held: #f4978e;
-  --color-paid-ink: #0b7a4b;
-  --color-waiting-ink: #8a4f00;
-  --color-held-ink: #b42318;
 
-  --font-display: var(--font-fraunces), "Times New Roman", serif;
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 
-  --radius-input: 4px;
-  --radius-link: 12px;
-  --radius-card: 16px;
-  --radius-panel: 38px;
-  --radius-pill: 100px;
+  --radius-card: 12px;
+
+  --shadow-card: 0 4px 30px 0 rgb(0 0 0 / 0.5);
+  --shadow-float: 0 20px 35px 0 rgb(0 0 0 / 0.34), 0 4px 13px 0 rgb(0 0 0 / 0.25);
 
   --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-:root {
-  color-scheme: dark;
-  --text-body: rgb(246 246 244 / 0.72);
-  --text-muted: rgb(246 246 244 / 0.56);
-}
-
 html {
-  background: var(--color-obsidian);
-  color: var(--color-bone);
+  background: var(--color-abyss);
+  color: var(--color-quartz);
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
+  /* Clears the sticky 64px header when jumping to an anchor. */
+  scroll-padding-top: 88px;
+  color-scheme: dark;
 }
 
 body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
-  letter-spacing: -0.01em;
-  font-feature-settings: "liga", "clig";
+  letter-spacing: -0.02em;
 }
 
 ::selection {
-  background: var(--color-bone);
-  color: var(--color-obsidian);
+  background: var(--color-lilac);
+  color: var(--color-void);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-bone);
+  outline: 2px solid var(--color-lilac);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -71,67 +78,87 @@ body {
 @layer components {
   .display {
     font-family: var(--font-display);
-    font-weight: 400;
-    font-variation-settings: "SOFT" 100, "WONK" 0;
-    line-height: 1;
-    letter-spacing: -0.03em;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
   }
   .heading {
     font-family: var(--font-display);
-    font-weight: 400;
-    font-variation-settings: "SOFT" 100, "WONK" 0;
-    line-height: 1.1;
+    font-weight: 500;
+    line-height: 1.13;
     letter-spacing: -0.02em;
   }
   .body {
-    color: var(--text-body);
+    color: var(--color-mist);
   }
   .muted {
-    color: var(--text-muted);
+    color: var(--color-ash);
   }
   .tabular {
     font-variant-numeric: tabular-nums;
+  }
+
+  .label {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-ash);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: var(--color-cobalt);
+    color: var(--color-lilac);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0;
   }
 
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     min-height: 44px;
-    padding: 14px 26px;
-    border-radius: var(--radius-pill);
+    padding: 10px 20px;
+    border-radius: 9999px;
     font-size: 15px;
+    font-weight: 500;
     line-height: 1;
+    letter-spacing: -0.01em;
     white-space: nowrap;
-    transition: background-color 120ms var(--ease-settle), color 120ms var(--ease-settle), border-color 120ms var(--ease-settle);
+    transition: background-color 120ms var(--ease-settle), color 120ms var(--ease-settle), border-color 120ms var(--ease-settle), filter 120ms var(--ease-settle);
   }
   .btn-solid {
-    background: var(--color-bone);
-    color: var(--color-obsidian);
-    border: 1px solid var(--color-bone);
+    background: var(--color-quartz);
+    color: #050606;
+    border: 1px solid var(--color-quartz);
   }
   .btn-solid:hover {
-    background: transparent;
-    color: var(--color-bone);
+    background: var(--color-mist);
+    border-color: var(--color-mist);
   }
   .btn-ghost {
-    border: 1px solid rgb(246 246 244 / 0.5);
-    color: var(--color-bone);
+    border: 1px solid var(--color-pewter);
+    color: var(--color-quartz);
   }
   .btn-ghost:hover {
-    border-color: var(--color-bone);
-    background: var(--color-bone);
-    color: var(--color-obsidian);
+    border-color: var(--color-quartz);
   }
-  .btn-ink {
-    background: var(--color-obsidian);
-    color: var(--color-bone);
-    border: 1px solid var(--color-obsidian);
+  /* The accent button appears at most once per page, like the source's single gradient call to action. */
+  .btn-accent {
+    background: linear-gradient(90deg, var(--color-pulse), var(--color-aurora));
+    color: var(--color-quartz);
   }
-  .btn-ink:hover {
-    background: transparent;
-    color: var(--color-obsidian);
+  .btn-accent:hover {
+    filter: brightness(1.12);
   }
   .btn:disabled {
     opacity: 0.45;
@@ -140,28 +167,31 @@ body {
 
   .link {
     text-decoration: underline;
-    text-decoration-color: rgb(246 246 244 / 0.35);
+    text-decoration-color: rgb(133 166 233 / 0.5);
     text-underline-offset: 4px;
     transition: text-decoration-color 120ms var(--ease-settle);
   }
   .link:hover {
-    text-decoration-color: currentColor;
+    text-decoration-color: var(--color-lilac);
   }
 
-  .hairline {
-    border-color: var(--color-char);
-  }
-
-  .label {
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--text-muted);
-  }
-
-  .card-bone {
-    background: var(--color-bone);
-    color: var(--color-obsidian);
+  .card {
+    background: var(--color-deep);
+    border: 1px solid var(--color-edge);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  .card-highlight {
+    background: var(--color-cobalt);
+    border: 1px solid #1e2b48;
+    border-radius: var(--radius-card);
+  }
+
+  /* The aurora sits behind a section, never inside a card: a purple bloom above and a pink one below. */
+  .aurora {
+    background:
+      radial-gradient(79.43% 95.88% at 38.94% -53.46%, rgb(98 95 255 / 0.38) 0, transparent),
+      radial-gradient(27.99% 22.08% at 72.13% 103.46%, rgb(255 125 218 / 0.33) 0, transparent);
   }
 }
 

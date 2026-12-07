@@ -93,10 +93,10 @@ export function LiveRun() {
   const elapsed = startedAt.current ? Math.floor(((phase === "settled" && run?.finishedAt ? Date.parse(run.finishedAt) : now) - startedAt.current) / 1000) : 0;
 
   return (
-    <div className="rounded-panel border border-char p-6 md:p-10">
+    <div className="card p-6 md:p-10">
       <div className="flex flex-wrap items-start justify-between gap-6">
         <div className="max-w-[560px]">
-          <h2 className="heading text-[36px] md:text-[47px]">{r.title}</h2>
+          <h2 className="heading text-[28px] md:text-[36px]">{r.title}</h2>
           <p className="body mt-4 text-[15px] leading-relaxed">{r.intro}</p>
         </div>
         {phase !== "idle" && <p className="muted text-[14px] tabular" aria-live="off">{r.elapsed(elapsed)}</p>}
@@ -110,7 +110,7 @@ export function LiveRun() {
 
       {phase !== "idle" && (
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
-          <ol className="space-y-0 border-t border-char lg:col-span-7" aria-live="polite">
+          <ol className="space-y-0 border-t border-edge lg:col-span-7" aria-live="polite">
             <Row done={!!run} active={phase === "claiming"} label={r.starting} tx={run?.steps.find((s) => s.step === "fund")?.txHash} />
             <Row done={!!run?.arrivedAt} active={phase === "arriving"} label={run?.arrivedAt ? r.arrived : r.arriving} tx={run?.steps.find((s) => s.step === "arrival")?.txHash} signers />
             <Row done={!!run?.departedAt} active={phase === "departing"} label={run?.departedAt ? r.departed : r.departing} tx={run?.steps.find((s) => s.step === "candidate")?.txHash} signers />
@@ -119,13 +119,13 @@ export function LiveRun() {
 
           <div className="lg:col-span-5">
             {phase !== "settled" ? (
-              <div className="border-t border-char pt-6">
+              <div className="border-t border-edge pt-6">
                 <p className="label">{freeLeft > 0 || !run?.arrivedAt ? r.free : r.detention}</p>
-                <p className="display mt-3 text-[72px] tabular" aria-live="off">
+                <p className="display mt-3 text-[64px] tabular" aria-live="off">
                   {run?.arrivedAt ? clock(freeLeft > 0 ? freeLeft : -freeLeft) : clock(controlledPolicy.freeSeconds)}
                 </p>
                 <p className="label mt-6">{r.owed}</p>
-                <p className="mt-2 text-[28px] tabular">{amount(owed)} tUSD8</p>
+                <p className="heading mt-2 text-[28px] tabular">{amount(owed)} tUSD8</p>
               </div>
             ) : (
               run && <SettledReceipt run={run} />
@@ -135,7 +135,7 @@ export function LiveRun() {
       )}
 
       {error && (
-        <div role="alert" className="mt-8 flex flex-wrap items-center gap-4 border-t border-char pt-6">
+        <div role="alert" className="mt-8 flex flex-wrap items-center gap-4 border-t border-edge pt-6">
           <StatusMark tone="held" label={error} />
           <button type="button" onClick={() => retry.current()} className="btn btn-ghost">
             {r.retry}
@@ -148,7 +148,7 @@ export function LiveRun() {
 
 function Row({ done, active, label, tx, signers = false }: { done: boolean; active: boolean; label: string; tx?: string; signers?: boolean }) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 border-b border-char py-4 text-[15px]">
+    <li className="flex flex-wrap items-center justify-between gap-3 border-b border-edge py-4 text-[15px]">
       <span className="flex items-center gap-3">
         <StatusMark tone={done ? "paid" : active ? "waiting" : "neutral"} label={label} />
         {signers && done && <span className="muted text-[13px]">{copy.proof.keysLabel}</span>}
@@ -183,37 +183,37 @@ function SettledReceipt({ run }: { run: RunView }) {
     [r.confirmedIn, seconds(settle?.confirmMs)],
   ];
   return (
-    <div className="card-bone p-6">
-      <p className="display text-[44px] tabular">{r.paid(amount(run.payoutMicros ? BigInt(run.payoutMicros) : 0n))}</p>
-      <dl className="mt-6 border-t border-obsidian/15">
+    <div className="card-highlight p-6">
+      <p className="display text-[36px] tabular">{r.paid(amount(run.payoutMicros ? BigInt(run.payoutMicros) : 0n))}</p>
+      <dl className="mt-6 border-t border-sapphire">
         {rows.map(([label, value]) => (
-          <div key={label} className="flex justify-between border-b border-obsidian/15 py-2.5 text-[15px]">
-            <dt className="text-obsidian/70">{label}</dt>
+          <div key={label} className="flex justify-between border-b border-sapphire py-2.5 text-[15px]">
+            <dt className="text-ash">{label}</dt>
             <dd className="tabular">{value}</dd>
           </div>
         ))}
       </dl>
       <div className="mt-6 flex flex-wrap gap-2">
-        <button type="button" onClick={verify} className="btn btn-ink">
+        <button type="button" onClick={verify} className="btn btn-solid">
           {r.verify}
         </button>
         {settle && (
-          <a href={explorer.tx(settle.txHash)} target="_blank" rel="noreferrer" className="btn border border-obsidian/30 text-obsidian hover:border-obsidian">
+          <a href={explorer.tx(settle.txHash)} target="_blank" rel="noreferrer" className="btn btn-ghost">
             {r.openExplorer}
             <span className="sr-only"> {copy.footer.external}</span>
           </a>
         )}
-        <Link href={`/stops/${run.agreementId}`} className="btn border border-obsidian/30 text-obsidian hover:border-obsidian">
+        <Link href={`/stops/${run.agreementId}`} className="btn btn-ghost">
           {r.again}
         </Link>
       </div>
       <div aria-live="polite" className="mt-5 text-[14px]">
-        {verified === "checking" && <p className="text-obsidian/70">{r.verifying}</p>}
-        {verified instanceof Error && <StatusMark onBone tone="held" label={r.networkError} />}
+        {verified === "checking" && <p className="text-ash">{r.verifying}</p>}
+        {verified instanceof Error && <StatusMark tone="held" label={r.networkError} />}
         {verified && verified !== "checking" && !(verified instanceof Error) && (
           <div className="space-y-2">
-            <StatusMark onBone tone="paid" label={r.verified} />
-            <ul className="space-y-1 font-mono text-[12px] text-obsidian/80">
+            <StatusMark tone="paid" label={r.verified} />
+            <ul className="space-y-1 font-mono text-[12px] text-mist">
               <li>AgreementClosed: paid {amount(verified.payoutMicros)}, returned {amount(verified.refundMicros)}</li>
               {verified.transfers.map((t) => (
                 <li key={`${t.to}-${t.amountMicros}`}>

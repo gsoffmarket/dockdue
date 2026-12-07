@@ -84,7 +84,7 @@ export function stagedSettlements(): SettlementRow[] {
   return stagedRuns.map(fromStaged);
 }
 
-/// latestPaid is the hero receipt: the newest settlement that paid the carrier something.
+/// latestPaid is the proof page's headline run: the newest settlement that paid the carrier something.
 export async function latestPaid(): Promise<SettlementRow | undefined> {
   const live = await liveSettlements(5);
   return [...live, ...stagedSettlements()].find((row) => row.payoutMicros !== null && row.payoutMicros > 0n);

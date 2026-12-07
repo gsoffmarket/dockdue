@@ -17,16 +17,16 @@ export default async function AgentPage() {
 
   return (
     <div className="mx-auto max-w-[1200px] px-5 pb-8 pt-10 md:px-8 md:pt-16">
-      <h1 className="display text-[56px] md:text-[96px]">{a.title}</h1>
+      <h1 className="display text-[44px] md:text-[64px]">{a.title}</h1>
       <p className="body mt-6 max-w-[600px] text-[17px] leading-relaxed">{a.intro}</p>
 
-      {!agent && <p className="heading mt-16 max-w-[24ch] text-[32px]">{a.notDeployed}</p>}
-      {mandate === null && <p className="heading mt-16 max-w-[24ch] text-[32px]">{copy.stop.unreachable}</p>}
+      {!agent && <p className="heading mt-16 max-w-[24ch] text-[28px]">{a.notDeployed}</p>}
+      {mandate === null && <p className="heading mt-16 max-w-[24ch] text-[28px]">{copy.stop.unreachable}</p>}
 
       {agent && mandate && (
         <div className="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-10">
           <section aria-labelledby="grant" className="lg:col-span-7">
-            <h2 id="grant" className="heading text-[32px] md:text-[40px]">
+            <h2 id="grant" className="heading text-[28px] md:text-[36px]">
               {a.grant}
             </h2>
             <p className="body mt-3 text-[15px]">{a.grantNote}</p>
@@ -45,7 +45,7 @@ export default async function AgentPage() {
           </section>
 
           <section aria-labelledby="identity" className="lg:col-span-5">
-            <h2 id="identity" className="heading text-[32px] md:text-[40px]">
+            <h2 id="identity" className="heading text-[28px] md:text-[36px]">
               {a.identity}
             </h2>
             <p className="body mt-3 text-[15px] leading-relaxed">{a.identityNote}</p>
@@ -65,12 +65,12 @@ export default async function AgentPage() {
       )}
 
       <section aria-labelledby="limits" className="mt-24">
-        <h2 id="limits" className="heading max-w-[18ch] text-[36px] md:text-[47px]">
+        <h2 id="limits" className="heading max-w-[20ch] text-[28px] md:text-[36px]">
           {a.limitsTitle}
         </h2>
-        <ol className="mt-10 border-t border-char">
+        <ol className="card mt-10 px-6">
           {a.limits.map(([name, rule]) => (
-            <li key={name} className="grid gap-2 border-b border-char py-5 md:grid-cols-12 md:gap-6">
+            <li key={name} className="grid gap-2 border-b border-inkline last:border-b-0 py-5 md:grid-cols-12 md:gap-6">
               <span className="text-[17px] md:col-span-3">{name}</span>
               <span className="body text-[15px] leading-relaxed md:col-span-9">{rule}</span>
             </li>
@@ -89,9 +89,9 @@ function grantMark(grant: { revoked: boolean; validUntil: bigint }, chainTime: b
 
 function Rows({ rows }: { rows: [string, React.ReactNode][] }) {
   return (
-    <dl className="mt-8 border-t border-char">
+    <dl className="card mt-8 px-6">
       {rows.map(([label, value]) => (
-        <div key={label} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-char py-3.5 text-[15px]">
+        <div key={label} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-inkline last:border-b-0 py-3.5 text-[15px]">
           <dt className="muted">{label}</dt>
           <dd className="tabular">{value}</dd>
         </div>

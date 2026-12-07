@@ -33,7 +33,7 @@ export default async function StopPage({ params }: PageProps<"/stops/[id]">) {
       <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="label">{s.title}</p>
-          <h1 className="display mt-4 font-mono text-[26px] md:text-[40px]">{shortHex(id, 8, 6)}</h1>
+          <h1 className="mt-4 font-mono text-[24px] tracking-normal md:text-[36px]">{shortHex(id, 8, 6)}</h1>
         </div>
         <div className="sm:text-right">
           <StatusMark {...mark} />
@@ -61,13 +61,13 @@ function Timeline({ stop }: { stop: Stop }) {
   const held = gap !== null && gap > BigInt(stop.terms.timeToleranceSec);
   return (
     <section aria-labelledby="timeline">
-      <h2 id="timeline" className="heading text-[32px] md:text-[40px]">
+      <h2 id="timeline" className="heading text-[28px] md:text-[36px]">
         {s.timeline}
       </h2>
       <p className="body mt-3 max-w-[520px] text-[15px]">{s.timelineNote}</p>
-      <ol className="mt-8 border-t border-char">
+      <ol className="card mt-8 px-6">
         {stop.facts.map((at, slot) => (
-          <li key={s.slots[slot]} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-char py-4 text-[15px]">
+          <li key={s.slots[slot]} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-inkline last:border-b-0 py-4 text-[15px]">
             <StatusMark tone={at ? "paid" : "neutral"} label={s.slots[slot]} />
             <span className={at ? "font-mono text-[13px]" : "muted text-[14px]"}>{at ? utc(at) : s.notSigned}</span>
           </li>
@@ -106,13 +106,13 @@ function Terms({ stop }: { stop: Stop }) {
   ];
   return (
     <section aria-labelledby="terms">
-      <h2 id="terms" className="heading text-[32px] md:text-[40px]">
+      <h2 id="terms" className="heading text-[28px] md:text-[36px]">
         {s.terms}
       </h2>
       <p className="body mt-3 max-w-[520px] text-[15px]">{s.termsNote}</p>
-      <dl className="mt-8 border-t border-char">
+      <dl className="card mt-8 px-6">
         {rows.map(([label, value]) => (
-          <div key={label} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-char py-3.5 text-[15px]">
+          <div key={label} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-inkline last:border-b-0 py-3.5 text-[15px]">
             <dt className="muted">{label}</dt>
             <dd className="tabular">{value}</dd>
           </div>
@@ -127,19 +127,19 @@ function StopReceipt({ stop }: { stop: Stop }) {
   const payout = closed ? stop.state.payout : null;
   const refund = closed ? stop.terms.maxPayoutMicros - stop.state.payout : null;
   return (
-    <section aria-labelledby="receipt" className="card-bone p-7 md:p-9">
-      <h2 id="receipt" className="text-[14px] text-obsidian/60">
+    <section aria-labelledby="receipt" className="card-highlight p-7 md:p-8">
+      <h2 id="receipt" className="label">
         {s.receipt}
       </h2>
       {closed ? (
         <>
-          <p className="display mt-6 text-[56px] tabular">{amount(payout)}</p>
-          <p className="mt-1 text-[15px] text-obsidian/70">tUSD8 {copy.run.toCarrier.toLowerCase()}</p>
+          <p className="display mt-5 text-[48px] tabular">{amount(payout)}</p>
+          <p className="mt-1 text-[15px] text-ash">tUSD8 {copy.run.toCarrier.toLowerCase()}</p>
         </>
       ) : (
         <p className="mt-6 text-[17px] leading-relaxed">{s.noReceipt}</p>
       )}
-      <dl className="mt-8 border-t border-obsidian/15">
+      <dl className="mt-8 border-t border-sapphire">
         {(
           [
             [copy.run.reserved, amount(stop.terms.maxPayoutMicros)],
@@ -147,8 +147,8 @@ function StopReceipt({ stop }: { stop: Stop }) {
             [copy.run.returned, amount(refund)],
           ] as const
         ).map(([label, value]) => (
-          <div key={label} className="flex justify-between border-b border-obsidian/15 py-3 text-[15px]">
-            <dt className="text-obsidian/70">{label}</dt>
+          <div key={label} className="flex justify-between border-b border-sapphire py-3 text-[15px]">
+            <dt className="text-ash">{label}</dt>
             <dd className="tabular">{value}</dd>
           </div>
         ))}
@@ -160,13 +160,13 @@ function StopReceipt({ stop }: { stop: Stop }) {
 function Transactions({ steps }: { steps?: StopTransaction[] }) {
   return (
     <section aria-labelledby="transactions">
-      <h2 id="transactions" className="heading text-[32px] md:text-[40px]">
+      <h2 id="transactions" className="heading text-[28px] md:text-[36px]">
         {s.transactions}
       </h2>
       {steps ? (
-        <ol className="mt-8 border-t border-char">
+        <ol className="card mt-8 px-6">
           {steps.map((step) => (
-            <li key={step.hash} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-char py-3.5 text-[15px]">
+            <li key={step.hash} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-inkline last:border-b-0 py-3.5 text-[15px]">
               <span>{s.steps[step.step] ?? step.step}</span>
               <span className="flex items-baseline gap-4">
                 <span className="muted text-[13px] tabular">{seconds(step.confirmMs)}</span>
@@ -189,7 +189,7 @@ function Message({ text }: { text: string }) {
       <Link href="/proof" className="link muted text-[14px]">
         {s.back}
       </Link>
-      <p className="heading mt-8 max-w-[20ch] text-[32px] md:text-[40px]">{text}</p>
+      <p className="heading mt-8 max-w-[20ch] text-[28px] md:text-[36px]">{text}</p>
     </div>
   );
 }
