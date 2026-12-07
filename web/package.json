@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "db:migrate": "tsx scripts/migrate.ts",
-    "stage": "tsx scripts/stage.ts"
+    "stage": "tsx scripts/stage.ts",
+    "pool": "tsx scripts/pool.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "5.108.6",
