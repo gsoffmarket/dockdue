@@ -1,0 +1,96 @@
+"use client";
+
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { copy } from "@/copy";
+
+/// HeroScenes shows how one stop ends under each outcome as layered editor panels: the signed terms, the
+/// dock times, and the agent's call with what the contract answers. The tabs follow the WAI-ARIA tabs
+/// pattern, so arrow keys move between outcomes.
+
+const sc = copy.landing.scenes;
+
+type Line = readonly (readonly [string, string])[];
+
+const tokenColor: Record<string, string> = {
+  k: "text-rose",
+  s: "text-sky",
+  c: "text-steel",
+  p: "text-mist",
+};
+
+export function HeroScenes() {
+  const [selected, setSelected] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const scene = sc.tabs[selected];
+
+  function onKey(event: React.KeyboardEvent) {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    const next = (selected + step + sc.tabs.length) % sc.tabs.length;
+    setSelected(next);
+    tabs.current[next]?.focus();
+  }
+
+  return (
+    <div>
+      <div role="tablist" aria-label={sc.label} onKeyDown={onKey} className="inline-flex rounded-full border border-edge bg-void/60 p-1">
+        {sc.tabs.map((tab, i) => (
+          <button
+            key={tab.name}
+            ref={(node) => {
+              tabs.current[i] = node;
+            }}
+            id={`scene-tab-${i}`}
+            type="button"
+            role="tab"
+            aria-selected={i === selected}
+            aria-controls="scene-panel"
+            tabIndex={i === selected ? 0 : -1}
+            onClick={() => setSelected(i)}
+            className="min-h-11 rounded-full px-4 text-[14px] font-medium text-ash transition-colors hover:text-quartz aria-selected:bg-cobalt aria-selected:text-quartz sm:px-5"
+          >
+            {tab.name}
+          </button>
+        ))}
+      </div>
+      <p className="muted mt-3 text-[13px]">{sc.note}</p>
+
+      <div id="scene-panel" role="tabpanel" aria-labelledby={`scene-tab-${selected}`} className="mt-6 grid grid-cols-12">
+        <Panel file={sc.files.terms} lines={sc.terms} className="col-span-12 sm:col-span-7 sm:col-start-1 sm:row-start-1" />
+        <Panel file={sc.files.times} lines={scene.times} className="col-span-12 -mt-3 sm:col-span-7 sm:col-start-6 sm:row-start-1 sm:mt-24" />
+        <Panel file={sc.files.call} lines={scene.call} className="col-span-12 -mt-3 sm:col-span-10 sm:col-start-2 sm:mt-4" />
+      </div>
+
+      <div className="mt-8 flex justify-center">
+        <Link href="/proof" className="btn btn-accent">
+          {sc.proof}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function Panel({ file, lines, className }: { file: string; lines: readonly Line[]; className: string }) {
+  return (
+    <figure className={`relative overflow-hidden rounded-card border border-inkline bg-deep shadow-float ${className}`}>
+      <figcaption className="border-b border-inkline px-4 py-2.5 text-[13px] text-ash">{file}</figcaption>
+      <pre className="overflow-x-auto p-4 font-mono text-[12.5px] leading-[1.7]">
+        <code>
+          {lines.map((line, n) => (
+            <span key={n} className="block whitespace-pre">
+              <span aria-hidden className="mr-4 inline-block w-3 select-none text-right text-slate">
+                {n + 1}
+              </span>
+              {line.map(([kind, text], t) => (
+                <span key={t} className={tokenColor[kind]}>
+                  {text}
+                </span>
+              ))}
+            </span>
+          ))}
+        </code>
+      </pre>
+    </figure>
+  );
+}

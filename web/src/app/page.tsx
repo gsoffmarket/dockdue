@@ -1,27 +1,36 @@
 import Link from "next/link";
 import { copy } from "@/copy";
-import { Receipt } from "@/components/receipt";
+import { HeroScenes } from "@/components/hero-scenes";
 import { SettlementsTable } from "@/components/settlements-table";
 import { ATRI_URL } from "@/lib/links";
-import { latestPaid, liveSettlements, stagedSettlements } from "@/server/proof-data";
+import { liveSettlements, stagedSettlements } from "@/server/proof-data";
 
 export const revalidate = 30;
 
 const l = copy.landing;
 
 export default async function Landing() {
-  const [hero, live] = await Promise.all([latestPaid(), liveSettlements(5)]);
+  const live = await liveSettlements(5);
   const latest = [...live, ...stagedSettlements()].slice(0, 5);
 
   return (
     <>
-      <div className="overflow-x-clip">
-        <section className="mx-auto grid max-w-[1200px] items-center gap-14 px-5 pb-24 pt-10 md:px-8 md:pt-16 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-7">
-            <p className="label">{l.eyebrow}</p>
-            <h1 className="display mt-6 max-w-[11ch] text-[52px] sm:text-[72px] lg:text-[92px]">{l.title}</h1>
-            <p className="body mt-8 max-w-[520px] text-[17px] leading-relaxed md:text-[19px]">{l.body}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
+      <div className="aurora overflow-x-clip">
+        <section className="mx-auto grid max-w-[1200px] items-center gap-14 px-5 pb-24 pt-12 md:px-8 md:pt-20 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <ul className="flex flex-wrap gap-2">
+              {l.badges.map((badge) => (
+                <li key={badge} className="badge">
+                  {badge}
+                </li>
+              ))}
+            </ul>
+            <h1 className="display mt-6 text-[44px] sm:text-[56px] lg:text-[64px]">
+              <span className="sm:block">{l.titleLead}</span>{" "}
+              <span className="underline decoration-lilac decoration-dotted decoration-2 underline-offset-[10px]">{l.titleEmphasis}</span>
+            </h1>
+            <p className="body mt-6 max-w-[500px] text-[17px] leading-relaxed">{l.body}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/proof#live" className="btn btn-solid">
                 {l.primary}
               </Link>
@@ -29,18 +38,9 @@ export default async function Landing() {
                 {l.secondary}
               </Link>
             </div>
-            <p className="muted mt-8 text-[14px]">{copy.brand.testnet}</p>
+            <p className="muted mt-6 text-[13px]">{copy.brand.testnet}</p>
           </div>
-          <div className="relative lg:col-span-5">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-10 -top-16 h-72 w-72 rounded-full opacity-60 blur-3xl md:h-96 md:w-96"
-              style={{ background: "radial-gradient(circle at 30% 30%, #feed7a 0%, #ff8400 45%, #df91f7 80%, transparent 100%)" }}
-            />
-            <div className="relative">
-              {hero ? <Receipt row={hero} caption={l.heroCaption} /> : <p className="card p-9 text-[17px]">{l.heroEmpty}</p>}
-            </div>
-          </div>
+          <HeroScenes />
         </section>
       </div>
 
