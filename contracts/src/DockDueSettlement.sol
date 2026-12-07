@@ -510,7 +510,8 @@ contract DockDueSettlement is EIP712, ReentrancyGuard {
         }
         if (perCallCapMicros == 0 || perCallCapMicros > totalCapMicros) revert InvalidTerms("caps");
         if (validUntil <= validFrom || validUntil <= block.timestamp) revert InvalidTerms("validity");
-        if (agreementIds.length == 0 || agreementIds.length > MAX_GRANT_SCOPE) revert InvalidTerms("scope");
+        // An empty scope is allowed: the payer can grant first and add agreements as they are funded.
+        if (agreementIds.length > MAX_GRANT_SCOPE) revert InvalidTerms("scope");
         if (identityRegistry.ownerOf(agentId) != agent && identityRegistry.getAgentWallet(agentId) != agent) {
             revert IdentityMismatch();
         }

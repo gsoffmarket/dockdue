@@ -512,3 +512,30 @@ contract SettlementFuzzTest is Base {
         assertEq(core.totalReserved(), 0);
     }
 }
+
+contract GrantScopeTest is Base {
+    function test_grantWithEmptyScope_settlesNothingUntilScopeAdded() public {
+        Terms memory t = controlledTerms();
+        bytes32 id = fund(t);
+        bytes32 grantId = grant(new bytes32[](0), 2e6, 10e6);
+        uint64 arrival = t.arrivalOpenAt + 5;
+        recordStop(id, arrival, arrival + 20, 0);
+
+        vm.prank(agent);
+        vm.expectRevert(DockDueSettlement.ScopeViolation.selector);
+        core.settle(id, grantId, 0);
+
+        vm.prank(payer);
+        core.addGrantScope(grantId, one(id));
+        vm.prank(agent);
+        core.settle(id, grantId, 0);
+        assertEq(usd8.balanceOf(beneficiary), 1e6);
+    }
+
+    function test_addGrantScope_rejectsOtherPayer() public {
+        bytes32 grantId = grant(new bytes32[](0), 2e6, 10e6);
+        vm.prank(carrier);
+        vm.expectRevert(DockDueSettlement.Unauthorized.selector);
+        core.addGrantScope(grantId, one(keccak256("x")));
+    }
+}
