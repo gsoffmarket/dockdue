@@ -44,12 +44,13 @@ export default async function Landing() {
         </section>
       </div>
 
-      <section aria-labelledby="problem" className="border-t border-edge">
-        <div className="mx-auto max-w-[1200px] px-5 py-24 md:px-8 md:py-32">
-          <h2 id="problem" className="display text-[64px] sm:text-[96px] lg:text-[125px]">
+      <section aria-labelledby="problem" className="mx-auto max-w-[1200px] px-5 py-20 md:px-8">
+        <div className="card-highlight p-8 md:p-12">
+          <p className="label">{l.problemLabel}</p>
+          <h2 id="problem" className="display mt-4 text-[48px] md:text-[64px]">
             {l.problemFigure}
           </h2>
-          <p className="body mt-8 max-w-[560px] text-[19px] leading-relaxed">
+          <p className="body mt-4 max-w-[560px] text-[17px] leading-relaxed">
             {l.problemBody}{" "}
             <a href={ATRI_URL} target="_blank" rel="noreferrer" className="link text-quartz">
               {l.problemSource}
@@ -59,78 +60,79 @@ export default async function Landing() {
         </div>
       </section>
 
-      <section id="how" aria-labelledby="how-title" className="border-t border-edge">
-        <div className="mx-auto max-w-[1200px] px-5 py-24 md:px-8">
-          <h2 id="how-title" className="heading text-[40px] md:text-[61px]">
-            {l.howTitle}
-          </h2>
-          <ol className="mt-16 grid gap-px overflow-hidden rounded-card border border-edge bg-edge sm:grid-cols-2 lg:grid-cols-4">
-            {l.steps.map(([title, text], i) => (
-              <li key={title} className="bg-abyss p-8">
-                <span className="display block text-[80px] text-mist tabular" aria-hidden>
-                  {i + 1}
-                </span>
-                <h3 className="mt-8 text-[21px] leading-tight">{title}</h3>
-                <p className="body mt-3 text-[15px] leading-relaxed">{text}</p>
-              </li>
-            ))}
-          </ol>
+      <section id="how" aria-labelledby="how-title" className="mx-auto max-w-[1200px] px-5 py-20 md:px-8">
+        <p className="label">{l.howLabel}</p>
+        <h2 id="how-title" className="heading mt-3 text-[36px] md:text-[48px]">
+          {l.howTitle}
+        </h2>
+        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {l.steps.map(([title, text], i) => (
+            <li key={title} className="card p-6">
+              <span className="badge tabular" aria-hidden>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="heading mt-6 text-[20px]">{title}</h3>
+              <p className="body mt-2 text-[15px] leading-relaxed">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="agent-title" className="mx-auto max-w-[1200px] px-5 py-20 md:px-8">
+        <p className="label">{l.agentLabel}</p>
+        <h2 id="agent-title" className="heading mt-3 max-w-[18ch] text-[36px] md:text-[48px]">
+          {l.agentTitle}
+        </h2>
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          <AgentList title={l.agentCan} lines={l.can} marker="rounded-full bg-lilac" />
+          <AgentList title={l.agentCannot} lines={l.cannot} marker="border-[1.5px] border-pewter" />
         </div>
       </section>
 
-      <section aria-labelledby="agent-title" className="border-t border-edge">
-        <div className="mx-auto max-w-[1200px] px-5 py-24 md:px-8">
-          <h2 id="agent-title" className="heading max-w-[16ch] text-[40px] md:text-[61px]">
-            {l.agentTitle}
-          </h2>
-          <div className="mt-16 grid border-t border-sapphire md:grid-cols-2">
-            <div className="pt-6 md:pr-12">
-              <h3 className="label">{l.agentCan}</h3>
-              <ul className="mt-6 space-y-5 text-[21px] leading-snug">
-                {l.can.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="mt-12 border-t border-sapphire pt-6 md:mt-0 md:border-l md:border-t-0 md:border-l-edge md:pl-12">
-              <h3 className="label">{l.agentCannot}</h3>
-              <ul className="mt-6 space-y-5 text-[21px] leading-snug text-mist">
-                {l.cannot.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="proof-title" className="border-t border-edge">
-        <div className="mx-auto max-w-[1200px] px-5 py-24 md:px-8">
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <h2 id="proof-title" className="heading max-w-[14ch] text-[40px] md:text-[61px]">
+      <section aria-labelledby="proof-title" className="mx-auto max-w-[1200px] px-5 py-20 md:px-8">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <p className="label">{l.proofLabel}</p>
+            <h2 id="proof-title" className="heading mt-3 max-w-[16ch] text-[36px] md:text-[48px]">
               {l.proofTitle}
             </h2>
-            <Link href="/proof" className="btn btn-ghost self-start md:self-auto">
-              {l.proofButton}
-            </Link>
           </div>
-          <div className="mt-12">
-            <SettlementsTable rows={latest} />
-          </div>
-          <p className="muted mt-6 text-[14px]">{l.proofCaveat}</p>
-        </div>
-      </section>
-
-      <section aria-labelledby="close-title" className="border-t border-edge">
-        <div className="mx-auto max-w-[1200px] px-5 py-28 text-center md:px-8">
-          <h2 id="close-title" className="display mx-auto max-w-[14ch] text-[48px] md:text-[80px]">
-            {l.closeTitle}
-          </h2>
-          <Link href="/proof#live" className="btn btn-solid mt-12">
-            {l.primary}
+          <Link href="/proof" className="btn btn-ghost self-start md:self-auto">
+            {l.proofButton}
           </Link>
         </div>
+        <div className="card mt-10 px-6 py-2">
+          <SettlementsTable rows={latest} />
+        </div>
+        <p className="muted mt-4 text-[14px]">{l.proofCaveat}</p>
       </section>
+
+      <div className="aurora">
+        <section aria-labelledby="close-title" className="mx-auto max-w-[1200px] px-5 py-24 text-center md:px-8">
+          <h2 id="close-title" className="display mx-auto max-w-[16ch] text-[40px] md:text-[56px]">
+            {l.closeTitle}
+          </h2>
+          <Link href="/proof#live" className="btn btn-solid mt-10">
+            {l.primary}
+          </Link>
+        </section>
+      </div>
     </>
+  );
+}
+
+function AgentList({ title, lines, marker }: { title: string; lines: readonly string[]; marker: string }) {
+  return (
+    <div className="card p-6 md:p-8">
+      <h3 className="label">{title}</h3>
+      <ul className="mt-6 space-y-4 text-[17px] leading-snug">
+        {lines.map((line) => (
+          <li key={line} className="flex items-baseline gap-3">
+            <span aria-hidden className={`inline-block h-2 w-2 shrink-0 -translate-y-0.5 ${marker}`} />
+            {line}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
